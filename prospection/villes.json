@@ -1,0 +1,5 @@
+{
+  "rotation": ["Lyon", "Marseille", "Lille", "Toulouse", "Bordeaux", "Nantes", "Montpellier", "Strasbourg", "Nice", "Rennes", "Grenoble", "Saint-Étienne", "Toulon", "Reims", "Le Havre", "Dijon", "Angers", "Nîmes", "Clermont-Ferrand", "Villeurbanne", "Saint-Denis", "Argenteuil", "Montreuil", "Roubaix", "Tourcoing", "Mulhouse", "Rouen", "Metz", "Perpignan", "Orléans", "Limoges", "Tours", "Amiens", "Besançon", "Caen", "Nancy", "Avignon", "Valence", "Créteil", "Aubervilliers"],
+  "metiers": ["snack", "kebab", "tacos", "burger", "smash burger", "pizzeria", "fast-food", "chicken", "bowl", "crêperie"],
+  "exclure_chaines": ["mcdonald", "burger king", "kfc", "quick", "o'tacos", "otacos", "subway", "five guys", "domino", "pizza hut", "basilic", "popeyes", "starbucks", "big fernand", "bagelstein", "pitaya", "chamas tacos", "tacos avenue", "french tacos", "nabab kebab", "speed burger", "king marcel", "pizza cosy", "le kiosque à pizzas", "del arte", "jefrey's"]
+}
