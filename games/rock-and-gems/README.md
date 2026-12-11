@@ -16,6 +16,7 @@ Jeu de réflexion en 40 niveaux : ramasser toutes les gemmes de chaque mine. Les
 
 - `src/logic.js` : règles du jeu (partagées par le jeu et le générateur).
 - `src/game.html` : interface et dessin.
+- `tools/verify.js` : revérifie avec un second solveur que chaque niveau est faisable et que le nombre de coups enregistré est bien le minimum.
 - `src/levels.json` : les 40 niveaux et le nombre de coups de la meilleure solution.
 - `tools/levelgen.js` : génère les niveaux et vérifie chacun en explorant tous les états possibles
   (solvable, nombre minimal de coups, nombre de coups qui rendent le niveau impossible).
@@ -42,3 +43,10 @@ versionnée). Pour qu'une nouvelle version s'installe par-dessus l'ancienne, il 
 node tools/levelgen.js 2026 0 13 > a.json   # tranches à lancer en parallèle
 ```
 puis fusionner les tranches dans `src/levels.json` (tableau de 40 objets `{rows, par}`).
+
+## Compatibilité
+
+Testé sur un émulateur Android 7.0 (moteur web Chrome 52, le plus ancien visé) : installation, plein écran
+en paysage, commandes tactiles, victoire, sauvegarde de la progression, bouton Retour (menu puis sortie).
+Le jeu évite les fonctions web récentes (grille CSS, `inset`, `roundRect`, couleurs à 8 chiffres) et
+retombe sur les événements tactiles quand les « pointer events » manquent.
