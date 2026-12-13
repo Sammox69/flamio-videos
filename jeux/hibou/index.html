@@ -309,7 +309,10 @@ try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
 const talking=on=>document.body.classList.toggle('talking',on);
 let vStarted=false,vErr='',keep=[];
 /* parole lancée tout de suite (sans délai) : iPhone et iPad refusent sinon */
-const speak=t=>{let ss=null;try{ss=window.speechSynthesis}catch(e){}if(!ss||!window.SpeechSynthesisUtterance){vErr='absent';return}
+/* dans l'application Android, la voix passe par la synthèse vocale du téléphone */
+const NT=window.HibouTTS||null;let nSp=false;
+window.__tts=ev=>{if(ev==='start'){vStarted=true;vErr='';nSp=true;talking(true)}else{nSp=false;talking(false);if(ev.indexOf('error')===0)vErr=ev.slice(6)}};
+const speak=t=>{if(NT){try{NT.speak(t)}catch(e){vErr=String(e)}return}let ss=null;try{ss=window.speechSynthesis}catch(e){}if(!ss||!window.SpeechSynthesisUtterance){vErr='absent';return}
  try{if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();talking(false);
  const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.92;u.pitch=1.25;u.volume=1;
  u.onstart=()=>{vStarted=true;vErr='';talking(true)};u.onend=()=>talking(false);u.onerror=e=>{talking(false);if(e.error&&e.error!=='interrupted'&&e.error!=='canceled')vErr=e.error};
@@ -345,7 +348,7 @@ function next(){
  talk(cur.say);
 }
 /* question suivante quand Hibou a fini de parler */
-function after(fn){const k=tok,t0=Date.now(),w=()=>{if(k!==tok)return;let sp=false;try{sp=speechSynthesis.speaking}catch(e){}const d=Date.now()-t0;if(d>1800&&(!sp||d>8000))fn();else setTimeout(w,200)};setTimeout(w,200)}
+function after(fn){const k=tok,t0=Date.now(),w=()=>{if(k!==tok)return;let sp=nSp;if(!NT)try{sp=speechSynthesis.speaking}catch(e){}const d=Date.now()-t0;if(d>1800&&(!sp||d>8000))fn();else setTimeout(w,200)};setTimeout(w,200)}
 function choose(b){
  if(lock)return;const c=cur.ch[+b.dataset.i];
  if(c.ok){
@@ -394,14 +397,15 @@ $('#chg').addEventListener('click',hello);
 document.addEventListener('click',e=>{const b=e.target.closest('.bub');if(b)speak(b.textContent)});
 let heard=false;
 document.addEventListener('pointerup',e=>{if(heard)return;heard=true;if(e.target.closest('button,.bub'))return;const b=document.querySelector('.scr.on .bub');if(b)speak(b.textContent)},true);
-const vInfo=()=>{let n=0;try{n=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)).length}catch(e){return 'absent'}return n?'ok':'nofr'};
+const vInfo=()=>{if(NT){try{return NT.status()}catch(e){return 'absent'}}let n=0;try{n=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)).length}catch(e){return 'absent'}return n?'ok':'nofr'};
 $('#vtest').addEventListener('click',()=>{
  tone([[660,.12],[880,.2]]);vStarted=false;vErr='';loadV();
  talk('Coucou'+nm()+' ! Tu m\'entends ? Je suis Hibou.',$('#homeBub'));bounce($('#homeOwl'));
  setTimeout(()=>{const i=vInfo(),n=$('#vnote');
   if(vStarted)n.textContent='La voix fonctionne'+(voice?' ('+voice.name+')':'')+'. Si tu n\'entends rien, monte le volume et coupe le mode silencieux.';
   else if(i==='absent')n.textContent="Ce navigateur ne sait pas faire parler Hibou. Essaie avec Chrome, Safari ou Edge à jour.";
-  else if(i==='nofr')n.textContent="Aucune voix française n'est installée sur cet appareil. Ajoute-en une dans les réglages (Langue / Synthèse vocale), puis réessaie.";
+  else if(i==='nofr')n.textContent=NT?"Aucune voix française n'est installée. Va dans Paramètres > Synthèse vocale > Moteur Google > Installer les données vocales > Français, puis réessaie.":"Aucune voix française n'est installée sur cet appareil. Ajoute-en une dans les réglages (Langue / Synthèse vocale), puis réessaie.";
+  else if(i==='init')n.textContent='La voix se prépare, réessaie dans quelques secondes.';
   else n.textContent="La voix n'a pas démarré"+(vErr?' (erreur : '+vErr+')':'')+". Si tu as entendu le petit « ding », le son marche : la voix est bloquée par le navigateur. Essaie d'ouvrir le jeu dans Chrome ou Safari.";
  },2500)});
 const boot=d=>{let t=d&&d.total,n=d&&d.name;
