@@ -163,6 +163,7 @@ main{flex:1;width:100%;max-width:980px;display:flex;flex-direction:column;justif
   <h2 class="lv">Le CP <span>6 à 7 ans</span></h2>
   <div class="games" id="g2"></div>
   <p class="note" id="vnote">Monte le son pour entendre Hibou. Touche une bulle pour la réécouter.</p>
+  <button class="big" id="vtest" type="button" style="background:#173063;font-size:19px;padding:8px 20px">Tester la voix</button>
   <div class="chip" style="margin-top:10px"><span id="chipStar"></span><span>Mes étoiles : <span id="total">0</span></span></div>
   <button class="lnk" id="chg" type="button">Changer de prénom</button>
 </section>
@@ -306,11 +307,13 @@ const loadV=()=>{try{const sc=x=>(/^fr[-_]FR/i.test(x.lang)?4:0)+(/natural|neura
  voice=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)).sort((a,b)=>sc(b)-sc(a))[0]||null}catch(e){}};
 try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
 const talking=on=>document.body.classList.toggle('talking',on);
-let sayT=0;
-const speak=t=>{try{const ss=speechSynthesis;ss.cancel();clearTimeout(sayT);talking(false);
- const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.92;u.pitch=1.25;
- u.onstart=()=>talking(true);u.onend=u.onerror=()=>talking(false);
- sayT=setTimeout(()=>ss.speak(u),60)}catch(e){}};
+let vStarted=false,vErr='',keep=[];
+/* parole lancée tout de suite (sans délai) : iPhone et iPad refusent sinon */
+const speak=t=>{let ss=null;try{ss=window.speechSynthesis}catch(e){}if(!ss||!window.SpeechSynthesisUtterance){vErr='absent';return}
+ try{if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();talking(false);
+ const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.92;u.pitch=1.25;u.volume=1;
+ u.onstart=()=>{vStarted=true;vErr='';talking(true)};u.onend=()=>talking(false);u.onerror=e=>{talking(false);if(e.error&&e.error!=='interrupted'&&e.error!=='canceled')vErr=e.error};
+ keep=[u];ss.speak(u)}catch(e){vErr=String(e.message||e)}};
 /* le hibou dit exactement le texte de sa bulle */
 const talk=(t,el)=>{(el||$('#say')).textContent=t;speak(t)};
 let ac=null;
@@ -390,8 +393,17 @@ $('#noName').addEventListener('click',()=>setName(''));
 $('#chg').addEventListener('click',hello);
 document.addEventListener('click',e=>{const b=e.target.closest('.bub');if(b)speak(b.textContent)});
 let heard=false;
-document.addEventListener('pointerdown',e=>{if(heard)return;heard=true;if(e.target.closest('button,.bub'))return;const b=document.querySelector('.scr.on .bub');if(b)speak(b.textContent)},true);
-setTimeout(()=>{let ok=false;try{ok=speechSynthesis.getVoices().some(x=>/^fr/i.test(x.lang))}catch(e){}if(!ok)$('#vnote').textContent="Cet appareil n'a pas de voix française : Hibou parlera seulement dans sa bulle."},2500);
+document.addEventListener('pointerup',e=>{if(heard)return;heard=true;if(e.target.closest('button,.bub'))return;const b=document.querySelector('.scr.on .bub');if(b)speak(b.textContent)},true);
+const vInfo=()=>{let n=0;try{n=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)).length}catch(e){return 'absent'}return n?'ok':'nofr'};
+$('#vtest').addEventListener('click',()=>{
+ tone([[660,.12],[880,.2]]);vStarted=false;vErr='';loadV();
+ talk('Coucou'+nm()+' ! Tu m\'entends ? Je suis Hibou.',$('#homeBub'));bounce($('#homeOwl'));
+ setTimeout(()=>{const i=vInfo(),n=$('#vnote');
+  if(vStarted)n.textContent='La voix fonctionne'+(voice?' ('+voice.name+')':'')+'. Si tu n\'entends rien, monte le volume et coupe le mode silencieux.';
+  else if(i==='absent')n.textContent="Ce navigateur ne sait pas faire parler Hibou. Essaie avec Chrome, Safari ou Edge à jour.";
+  else if(i==='nofr')n.textContent="Aucune voix française n'est installée sur cet appareil. Ajoute-en une dans les réglages (Langue / Synthèse vocale), puis réessaie.";
+  else n.textContent="La voix n'a pas démarré"+(vErr?' (erreur : '+vErr+')':'')+". Si tu as entendu le petit « ding », le son marche : la voix est bloquée par le navigateur. Essaie d'ouvrir le jeu dans Chrome ou Safari.";
+ },2500)});
 const boot=d=>{let t=d&&d.total,n=d&&d.name;
  try{if(t==null)t=+localStorage.getItem('hibou-etoiles')||0;if(n==null)n=localStorage.getItem('hibou-prenom')}catch(e){}
  state.total=t||0;state.name=cleanName(n||'');
