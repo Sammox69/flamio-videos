@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les jeux de Hibou – jeux éducatifs de la maternelle au CP</title>
+<meta name="description" content="Dix petits jeux gratuits pour apprendre à compter, reconnaître les couleurs, les formes et les lettres, puis additionner et soustraire au CP. Un hibou qui parle guide l'enfant. Sans publicité, sans compte, fonctionne sans internet.">
+<meta name="theme-color" content="#7cc8f2">
+<meta property="og:title" content="Les jeux de Hibou">
+<meta property="og:description" content="Dix jeux éducatifs gratuits pour les 4–7 ans, guidés par un hibou qui parle.">
+<meta property="og:image" content="/icon-512.png">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:400 800;font-display:swap;src:url(/baloo2.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--sky1:light-dark(#7cc8f2,#0e1d44);--sky2:light-dark(#d9f1ff,#2b3f78);
+--far:light-dark(#a8dc86,#2d5a48);--near:light-dark(#69bb48,#1e4433);
+--paper:light-dark(#ffffff,#101b3a);--text:light-dark(#173063,#eef3ff);--soft:light-dark(#4a5d85,#b9c6e6);
+--title:light-dark(#173063,#ffffff);--ink:#173063;--accent:#ff8a1f;--good:#2fb34a;--deep:#173063}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:600 17px/1.55 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+.band{padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:62ch;margin:0 0 28px}
+
+/* barre */
+nav{position:absolute;top:0;left:0;right:0;z-index:3;padding:14px max(5vw,16px);display:flex;align-items:center;gap:14px}
+nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--title);font-weight:800;font-size:22px}
+nav .logo img{width:40px;border-radius:12px}
+nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{color:var(--title);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:16px}
+nav .links a:hover{background:#ffffff55}
+
+/* héros */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));color:var(--title);padding-top:110px;padding-bottom:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:end;position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,7.5vw,84px)}
+.hero .txt{padding-bottom:150px}
+.hero p{font-size:clamp(18px,2.2vw,22px);margin:16px 0 26px;max-width:34ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:12px 26px;min-height:56px;font-size:21px;font-weight:800;text-decoration:none;box-shadow:0 6px 0 #00000030;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px)}
+.btn.play{background:var(--accent);color:#fff}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn svg{width:24px}
+.btn:focus-visible,a:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.stage{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-bottom:110px}
+.stage .owl{width:min(300px,70%)}
+.stage .bub{position:absolute;top:0;right:0;background:#fff;color:var(--ink);border-radius:22px;padding:10px 18px;font-size:clamp(18px,2.4vw,24px);box-shadow:0 6px 0 #0000001a}
+.sun{position:absolute;top:90px;right:6vw;width:clamp(70px,10vw,120px);aspect-ratio:1;border-radius:50%;background:light-dark(#ffd23f,#f2eed6);box-shadow:0 0 0 16px light-dark(#ffd23f40,#f2eed620)}
+.hills{position:absolute;left:0;right:0;bottom:-1px;height:150px;width:100%;z-index:1}
+
+/* jeux */
+.games{background:var(--near);color:#fff}
+.games h2,.games .lead{color:#fff}
+.games .lead{opacity:.9}
+.lv{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vw,28px);margin:28px 0 14px}
+.lv span{background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-size:.75em}
+.grid{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:16px}.g6{--c:6}.g4{--c:4}
+@media(max-width:1100px){.g6{--c:3}}
+@media(max-width:640px){.g6,.g4{--c:2}.gc b{font-size:20px}}
+.gc{border-radius:26px;padding:12px 12px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;box-shadow:0 8px 0 #00000026,inset 0 -6px 0 #0000001f;color:#fff}
+.gc .ic{width:100%;max-width:130px;aspect-ratio:1;background:#ffffffe6;border-radius:20px;display:grid;place-items:center;padding:10px;margin-bottom:6px}
+.gc .ic svg{width:100%;height:100%}
+.gc b{font-size:24px;line-height:1.1}
+.gc small{font-size:15px;line-height:1.35;opacity:.95}
+
+/* parents */
+.par{background:var(--deep);color:#fff}
+.par .lead{color:#c9d6f2}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;margin-top:10px}
+.pt h3{font-size:24px;margin:10px 0 6px;color:#ffd23f}
+.pt p{margin:0;color:#dfe7fb}
+.pt svg{width:48px;height:48px}
+
+/* installer */
+.inst .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+.card{background:light-dark(#eef7ff,#17254d);border-radius:26px;padding:22px}
+.card h3{font-size:26px;margin-bottom:8px}
+.card ol{margin:0 0 14px;padding-left:1.3em}
+.card li{margin:4px 0}
+.card .btn{font-size:18px;min-height:48px;padding:8px 20px}
+.card .tip{font-size:15px;color:var(--soft);margin:10px 0 0}
+kbd{font:inherit;background:light-dark(#fff,#0e1a3a);border-radius:8px;padding:0 6px;box-shadow:0 2px 0 #0002}
+
+footer{background:var(--near);color:#fff;text-align:center;padding:28px 16px;font-size:15px}
+footer a{color:#fff}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.stage{padding-bottom:120px}.stage .owl{width:200px}nav .links{display:none}.sun{top:70px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/"><img src="/icon-192.png" alt="">Hibou</a>
+  <div class="links"><a href="#jeux">Les jeux</a><a href="#parents">Parents</a><a href="#installer">Installer</a></div>
+</nav>
+
+<header class="band hero">
+  <div class="sun"></div>
+  <div class="in">
+    <div class="txt">
+      <h1>Les jeux de Hibou</h1>
+      <p>Dix petits jeux pour apprendre à compter, reconnaître les couleurs, les formes et les lettres, puis calculer au CP. Hibou parle à l'enfant et le félicite par son prénom.</p>
+      <div class="btns">
+        <a class="btn play" href="/jouer/"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/></svg>Jouer maintenant</a>
+        <a class="btn alt" href="#installer">Installer l'appli</a>
+      </div>
+    </div>
+    <div class="stage"><div class="owl"><svg viewBox="0 0 120 132">
+<ellipse cx="60" cy="126" rx="38" ry="5" fill="#00000026"></ellipse>
+<path d="M22 40 18 8l26 18M98 40l4-32-26 18" fill="#7a4a2c"></path>
+<ellipse cx="60" cy="74" rx="46" ry="52" fill="#8f5a35"></ellipse>
+<path d="M60 22a46 52 0 0 1 46 52 46 52 0 0 1-46 52z" fill="#7a4a2c"></path>
+<ellipse cx="60" cy="90" rx="30" ry="33" fill="#f6dcb3"></ellipse>
+<path d="M44 84q4 4 8 0M56 94q4 4 8 0M68 84q4 4 8 0M50 104q4 4 8 0M62 104q4 4 8 0" fill="none" stroke="#d9b583" stroke-width="2.5" stroke-linecap="round"></path>
+<ellipse cx="16" cy="80" rx="9" ry="24" fill="#6d4126" transform="rotate(12 16 80)"></ellipse>
+<ellipse cx="104" cy="80" rx="9" ry="24" fill="#6d4126" transform="rotate(-12 104 80)"></ellipse>
+<circle cx="41" cy="52" r="19" fill="#fff"></circle><circle cx="79" cy="52" r="19" fill="#fff"></circle>
+<circle cx="44" cy="54" r="9" fill="#173063"></circle><circle cx="76" cy="54" r="9" fill="#173063"></circle>
+<circle cx="47" cy="50" r="3" fill="#fff"></circle><circle cx="79" cy="50" r="3" fill="#fff"></circle>
+<path class="bk" d="M53 66h14l-7 11z" fill="#ff8a1f"></path>
+<path d="M44 122q4-7 8 0M68 122q4-7 8 0" fill="none" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"></path>
+<ellipse cx="34" cy="30" rx="8" ry="4" fill="#ffffff2e" transform="rotate(-30 34 30)"></ellipse>
+</svg></div><div class="bub">Coucou ! On joue ?</div></div>
+  </div>
+  <svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60C180 10 330 20 520 55S900 10 1200 40V150H0Z" fill="var(--far)"/>
+    <path d="M0 105C220 60 420 75 640 100S1000 70 1200 90V150H0Z" fill="var(--near)"/>
+  </svg>
+</header>
+
+<section class="band games" id="jeux">
+  <div class="in">
+    <h2>Dix jeux, deux niveaux</h2>
+    <p class="lead">Chaque partie compte cinq questions. Les consignes sont lues à voix haute : pas besoin de savoir lire pour jouer.</p>
+    <h3 class="lv">Les petits <span>4 à 6 ans</span></h3>
+    <div class="grid g6"><div class="gc" style="background:#ff8a1f"><span class="ic"><svg viewBox="0 0 100 100"><g transform="translate(0 20) scale(.5)"><ellipse cx="50" cy="93" rx="26" ry="4.5" fill="#00000022"></ellipse><path d="M50 32c-10-9-36-8-37 18-1 23 15 41 27 41 5 0 7-2 10-2s5 2 10 2c12 0 28-18 27-41-1-26-27-27-37-18z" fill="#e8372f"></path><path d="M50 32c10-9 36-8 37 18 1 23-15 41-27 41-5 0-7-2-10-2z" fill="#c4271f"></path><ellipse cx="30" cy="48" rx="6" ry="11" fill="#ffffff73"></ellipse><path d="M50 34q1-12 7-19" fill="none" stroke="#6b3f1f" stroke-width="4" stroke-linecap="round"></path><path d="M55 22q14-14 26-5-11 12-26 5z" fill="#4caf3a"></path></g><g transform="translate(50 20) scale(.5)"><ellipse cx="50" cy="93" rx="26" ry="4.5" fill="#00000022"></ellipse><path d="M50 32c-10-9-36-8-37 18-1 23 15 41 27 41 5 0 7-2 10-2s5 2 10 2c12 0 28-18 27-41-1-26-27-27-37-18z" fill="#e8372f"></path><path d="M50 32c10-9 36-8 37 18 1 23-15 41-27 41-5 0-7-2-10-2z" fill="#c4271f"></path><ellipse cx="30" cy="48" rx="6" ry="11" fill="#ffffff73"></ellipse><path d="M50 34q1-12 7-19" fill="none" stroke="#6b3f1f" stroke-width="4" stroke-linecap="round"></path><path d="M55 22q14-14 26-5-11 12-26 5z" fill="#4caf3a"></path></g><text x="50" y="98" text-anchor="middle" font-size="34" font-weight="800" fill="#173063" font-family="Baloo 2,system-ui">1 2 3</text></svg></span><b>Compter</b><small>Compter de 1 à 10 en touchant chaque objet.</small></div><div class="gc" style="background:#e8372f"><span class="ic"><svg viewBox="0 0 100 100"><g transform="translate(-4 8) scale(.55)"><path d="M50 76q-6 10 2 22" fill="none" stroke="#5a6070" stroke-width="2"></path><ellipse cx="50" cy="40" rx="29" ry="34" fill="#e8372f"></ellipse><path d="M50 6a29 34 0 0 1 0 68 29 34 0 0 0 0-68z" fill="#00000018"></path><path d="M45 74h10l-5 7z" fill="#e8372f"></path><ellipse cx="38" cy="27" rx="6" ry="11" fill="#ffffff8c" transform="rotate(20 38 27)"></ellipse></g><g transform="translate(24 0) scale(.55)"><path d="M50 76q-6 10 2 22" fill="none" stroke="#5a6070" stroke-width="2"></path><ellipse cx="50" cy="40" rx="29" ry="34" fill="#ffc61a"></ellipse><path d="M50 6a29 34 0 0 1 0 68 29 34 0 0 0 0-68z" fill="#00000018"></path><path d="M45 74h10l-5 7z" fill="#ffc61a"></path><ellipse cx="38" cy="27" rx="6" ry="11" fill="#ffffff8c" transform="rotate(20 38 27)"></ellipse></g><g transform="translate(52 8) scale(.55)"><path d="M50 76q-6 10 2 22" fill="none" stroke="#5a6070" stroke-width="2"></path><ellipse cx="50" cy="40" rx="29" ry="34" fill="#2f6fe8"></ellipse><path d="M50 6a29 34 0 0 1 0 68 29 34 0 0 0 0-68z" fill="#00000018"></path><path d="M45 74h10l-5 7z" fill="#2f6fe8"></path><ellipse cx="38" cy="27" rx="6" ry="11" fill="#ffffff8c" transform="rotate(20 38 27)"></ellipse></g></svg></span><b>Couleurs</b><small>Reconnaître et nommer huit couleurs.</small></div><div class="gc" style="background:#2f6fe8"><span class="ic"><svg viewBox="0 0 100 100"><g transform="translate(4 6) scale(.42)"><circle cx="50" cy="50" r="40" fill="#ffc61a" stroke="#00000030" stroke-width="4" stroke-linejoin="round"></circle></g><g transform="translate(54 6) scale(.42)"><rect x="12" y="12" width="76" height="76" rx="4" fill="#e8372f" stroke="#00000030" stroke-width="4" stroke-linejoin="round"></rect></g><g transform="translate(29 52) scale(.42)"><polygon points="50,8 92,88 8,88" fill="#2fb34a" stroke="#00000030" stroke-width="4" stroke-linejoin="round"></polygon></g></svg></span><b>Formes</b><small>Rond, carré, triangle, étoile, cœur, losange…</small></div><div class="gc" style="background:#8a4fd8"><span class="ic"><svg viewBox="0 0 100 100" font-family="Baloo 2,system-ui" font-weight="800" font-size="46"><text x="8" y="52" fill="#e8372f">A</text><text x="52" y="52" fill="#2f6fe8">B</text><text x="30" y="94" fill="#2fb34a">C</text></svg></span><b>Lettres</b><small>Reconnaître les lettres majuscules.</small></div><div class="gc" style="background:#d9467f"><span class="ic"><svg viewBox="0 0 100 100"><g transform="translate(6 30) scale(0.36)"><ellipse cx="50" cy="93" rx="26" ry="4.5" fill="#00000022"></ellipse><path d="M50 32c-10-9-36-8-37 18-1 23 15 41 27 41 5 0 7-2 10-2s5 2 10 2c12 0 28-18 27-41-1-26-27-27-37-18z" fill="#e8372f"></path><path d="M50 32c10-9 36-8 37 18 1 23-15 41-27 41-5 0-7-2-10-2z" fill="#c4271f"></path><ellipse cx="30" cy="48" rx="6" ry="11" fill="#ffffff73"></ellipse><path d="M50 34q1-12 7-19" fill="none" stroke="#6b3f1f" stroke-width="4" stroke-linecap="round"></path><path d="M55 22q14-14 26-5-11 12-26 5z" fill="#4caf3a"></path></g><path d="M48 12v76" stroke="#17306340" stroke-width="3" stroke-dasharray="6 5"></path><g transform="translate(54 10) scale(0.36)"><ellipse cx="50" cy="93" rx="26" ry="4.5" fill="#00000022"></ellipse><path d="M50 32c-10-9-36-8-37 18-1 23 15 41 27 41 5 0 7-2 10-2s5 2 10 2c12 0 28-18 27-41-1-26-27-27-37-18z" fill="#e8372f"></path><path d="M50 32c10-9 36-8 37 18 1 23-15 41-27 41-5 0-7-2-10-2z" fill="#c4271f"></path><ellipse cx="30" cy="48" rx="6" ry="11" fill="#ffffff73"></ellipse><path d="M50 34q1-12 7-19" fill="none" stroke="#6b3f1f" stroke-width="4" stroke-linecap="round"></path><path d="M55 22q14-14 26-5-11 12-26 5z" fill="#4caf3a"></path></g><g transform="translate(54 50) scale(0.36)"><ellipse cx="50" cy="93" rx="26" ry="4.5" fill="#00000022"></ellipse><path d="M50 32c-10-9-36-8-37 18-1 23 15 41 27 41 5 0 7-2 10-2s5 2 10 2c12 0 28-18 27-41-1-26-27-27-37-18z" fill="#e8372f"></path><path d="M50 32c10-9 36-8 37 18 1 23-15 41-27 41-5 0-7-2-10-2z" fill="#c4271f"></path><ellipse cx="30" cy="48" rx="6" ry="11" fill="#ffffff73"></ellipse><path d="M50 34q1-12 7-19" fill="none" stroke="#6b3f1f" stroke-width="4" stroke-linecap="round"></path><path d="M55 22q14-14 26-5-11 12-26 5z" fill="#4caf3a"></path></g></svg></span><b>Comparer</b><small>Trouver où il y en a le plus, ou le moins.</small></div><div class="gc" style="background:#14a3b8"><span class="ic"><svg viewBox="0 0 100 100"><g transform="translate(2 36) scale(0.28)"><circle cx="50" cy="50" r="40" fill="#e8372f" stroke="#00000030" stroke-width="4" stroke-linejoin="round"></circle></g><g transform="translate(36 36) scale(0.28)"><rect x="12" y="12" width="76" height="76" rx="4" fill="#2f6fe8" stroke="#00000030" stroke-width="4" stroke-linejoin="round"></rect></g><g transform="translate(70 36) scale(0.28)"><circle cx="50" cy="50" r="40" fill="#e8372f" stroke="#00000030" stroke-width="4" stroke-linejoin="round"></circle></g><text x="50" y="92" text-anchor="middle" font-size="30" font-weight="800" fill="#14a3b8" font-family="Baloo 2,system-ui">? ? ?</text></svg></span><b>Suites</b><small>Compléter une suite logique de formes.</small></div></div>
+    <h3 class="lv">Le CP <span>6 à 7 ans</span></h3>
+    <div class="grid g4"><div class="gc" style="background:#0f8a7a"><span class="ic"><svg viewBox="0 0 100 100" font-family="Baloo 2,system-ui" font-weight="800" text-anchor="middle"><text x="50" y="66" font-size="44" fill="#173063">2<tspan fill="#ff8a1f">+</tspan>3</text></svg></span><b>Additions</b><small>Additions jusqu'à 20, avec des objets à compter.</small></div><div class="gc" style="background:#f0682a"><span class="ic"><svg viewBox="0 0 100 100" font-family="Baloo 2,system-ui" font-weight="800" text-anchor="middle"><text x="50" y="66" font-size="44" fill="#173063">5<tspan fill="#f0682a">−</tspan>2</text></svg></span><b>Soustractions</b><small>Soustractions jusqu'à 20, les objets enlevés sont barrés.</small></div><div class="gc" style="background:#5b5bd6"><span class="ic"><svg viewBox="0 0 100 100"><rect x="4" y="26" width="92" height="40" rx="6" fill="#173063"></rect><rect x="8" y="30" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="15.5" cy="37.5" r="5" fill="#e8372f"></circle><rect x="25.6" y="30" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="33.1" cy="37.5" r="5" fill="#e8372f"></circle><rect x="43.2" y="30" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="50.7" cy="37.5" r="5" fill="#e8372f"></circle><rect x="60.800000000000004" y="30" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="68.30000000000001" cy="37.5" r="5" fill="#e8372f"></circle><rect x="78.4" y="30" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="85.9" cy="37.5" r="5" fill="#e8372f"></circle><rect x="8" y="47" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="15.5" cy="54.5" r="5" fill="#e8372f"></circle><rect x="25.6" y="47" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="33.1" cy="54.5" r="5" fill="#e8372f"></circle><rect x="43.2" y="47" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="50.7" cy="54.5" r="5" fill="#2f6fe8"></circle><rect x="60.800000000000004" y="47" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="68.30000000000001" cy="54.5" r="5" fill="#2f6fe8"></circle><rect x="78.4" y="47" width="15" height="15" rx="3" fill="#fff"></rect><circle cx="85.9" cy="54.5" r="5" fill="#2f6fe8"></circle><text x="50" y="94" text-anchor="middle" font-size="24" font-weight="800" fill="#5b5bd6" font-family="Baloo 2,system-ui">= 10</text></svg></span><b>Faire 10</b><small>Les compléments à 10 avec une boîte de dix.</small></div><div class="gc" style="background:#2a8f4a"><span class="ic"><svg viewBox="0 0 100 100"><rect x="14" y="8" width="14" height="84" rx="3" fill="#1a7d34"></rect><rect x="16" y="10" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="18.2" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="26.4" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="34.599999999999994" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="42.8" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="51" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="59.199999999999996" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="67.39999999999999" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="75.6" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="16" y="83.8" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="32" y="8" width="14" height="84" rx="3" fill="#1a7d34"></rect><rect x="34" y="10" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="18.2" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="26.4" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="34.599999999999994" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="42.8" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="51" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="59.199999999999996" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="67.39999999999999" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="75.6" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="34" y="83.8" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="50" y="8" width="14" height="84" rx="3" fill="#1a7d34"></rect><rect x="52" y="10" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="18.2" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="26.4" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="34.599999999999994" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="42.8" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="51" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="59.199999999999996" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="67.39999999999999" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="75.6" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="52" y="83.8" width="10" height="7" rx="1.5" fill="#3cc764"></rect><rect x="72" y="80" width="12" height="11" rx="2" fill="#ff8a1f"></rect><rect x="72" y="68" width="12" height="11" rx="2" fill="#ff8a1f"></rect><rect x="72" y="56" width="12" height="11" rx="2" fill="#ff8a1f"></rect><rect x="72" y="44" width="12" height="11" rx="2" fill="#ff8a1f"></rect></svg></span><b>Dizaines</b><small>Dizaines et unités, jusqu'à 99.</small></div></div>
+  </div>
+</section>
+
+<section class="band par" id="parents">
+  <div class="in">
+    <h2>Pour les parents</h2>
+    <p class="lead">Un jeu calme, pensé pour encourager l'enfant plutôt que le presser.</p>
+    <div class="pts">
+      <div class="pt"><svg viewBox="0 0 48 48"><path d="M8 19h8l10-8v26l-10-8H8z" fill="#ff8a1f"/><path d="M32 17q5 7 0 14M37 12q10 12 0 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Hibou parle</h3><p>Il lit chaque consigne et chaque bulle, félicite l'enfant par son prénom et donne un indice en cas d'erreur.</p></div>
+      <div class="pt"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M15 24l6 6 12-13" fill="none" stroke="#2fb34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Pas de chrono, pas d'échec</h3><p>On réessaie autant qu'on veut. Chaque bonne réponse donne une étoile, cinq étoiles font une fête.</p></div>
+      <div class="pt"><svg viewBox="0 0 48 48"><rect x="11" y="21" width="26" height="20" rx="4" fill="#ffd23f"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#fff" stroke-width="3.5"/></svg><h3>Sans pub, sans compte</h3><p>Aucune donnée n'est envoyée. Le prénom et les étoiles restent sur l'appareil de l'enfant.</p></div>
+      <div class="pt"><svg viewBox="0 0 48 48"><path d="M6 20q18-16 36 0M12 27q12-10 24 0M18 34q6-5 12 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M8 8l32 32" stroke="#ff8a1f" stroke-width="4" stroke-linecap="round"/></svg><h3>Marche hors ligne</h3><p>Une fois installé ou ouvert une première fois, le jeu fonctionne sans internet, en voiture comme en vacances.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band inst" id="installer">
+  <div class="in">
+    <h2>Installer Hibou</h2>
+    <p class="lead">Le jeu marche dans n'importe quel navigateur. Pour l'avoir avec son icône sur l'écran d'accueil :</p>
+    <div class="cols">
+      <div class="card"><h3>iPhone et iPad</h3><ol><li>Ouvre ce site dans <b>Safari</b>, page <a href="/jouer/">Jouer</a>.</li><li>Touche <kbd>Partager</kbd> puis <kbd>Sur l'écran d'accueil</kbd>.</li><li>Hibou apparaît avec les autres applis.</li></ol><p class="tip">Pour entendre Hibou, coupe le mode silencieux et monte le volume.</p></div>
+      <div class="card"><h3>Android</h3><ol><li>Télécharge l'application.</li><li>Ouvre le fichier et autorise l'installation.</li><li>Hibou parle avec la voix Google du téléphone.</li></ol><a class="btn play" href="/JeuxDeHibou.apk" download>Télécharger l'APK</a><p class="tip">Ou, dans Chrome : menu <kbd>⋮</kbd> puis <kbd>Installer l'application</kbd>.</p></div>
+      <div class="card"><h3>Ordinateur</h3><ol><li>Ouvre la page <a href="/jouer/">Jouer</a> dans Chrome ou Edge.</li><li>Clique sur l'icône d'installation dans la barre d'adresse.</li><li>Le jeu s'ouvre dans sa propre fenêtre.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<footer>Les jeux de Hibou · gratuit, sans publicité · <a href="/jouer/">Jouer maintenant</a></footer>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+</body>
+</html>

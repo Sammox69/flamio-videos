@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les jeux de Hibou – jeux éducatifs de la maternelle au CP</title>
+<meta name="description" content="Dix petits jeux gratuits pour apprendre à compter, reconnaître les couleurs, les formes et les lettres, puis additionner et soustraire au CP. Un hibou qui parle guide l'enfant. Sans publicité, sans compte, fonctionne sans internet.">
+<meta name="theme-color" content="#7cc8f2">
+<meta property="og:title" content="Les jeux de Hibou">
+<meta property="og:description" content="Dix jeux éducatifs gratuits pour les 4–7 ans, guidés par un hibou qui parle.">
+<meta property="og:image" content="/icon-512.png">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:400 800;font-display:swap;src:url(/baloo2.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--sky1:light-dark(#7cc8f2,#0e1d44);--sky2:light-dark(#d9f1ff,#2b3f78);
+--far:light-dark(#a8dc86,#2d5a48);--near:light-dark(#69bb48,#1e4433);
+--paper:light-dark(#ffffff,#101b3a);--text:light-dark(#173063,#eef3ff);--soft:light-dark(#4a5d85,#b9c6e6);
+--title:light-dark(#173063,#ffffff);--ink:#173063;--accent:#ff8a1f;--good:#2fb34a;--deep:#173063}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:600 17px/1.55 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+.band{padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:62ch;margin:0 0 28px}
+
+/* barre */
+nav{position:absolute;top:0;left:0;right:0;z-index:3;padding:14px max(5vw,16px);display:flex;align-items:center;gap:14px}
+nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--title);font-weight:800;font-size:22px}
+nav .logo img{width:40px;border-radius:12px}
+nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{color:var(--title);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:16px}
+nav .links a:hover{background:#ffffff55}
+
+/* héros */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));color:var(--title);padding-top:110px;padding-bottom:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:end;position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,7.5vw,84px)}
+.hero .txt{padding-bottom:150px}
+.hero p{font-size:clamp(18px,2.2vw,22px);margin:16px 0 26px;max-width:34ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:12px 26px;min-height:56px;font-size:21px;font-weight:800;text-decoration:none;box-shadow:0 6px 0 #00000030;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px)}
+.btn.play{background:var(--accent);color:#fff}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn svg{width:24px}
+.btn:focus-visible,a:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.stage{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-bottom:110px}
+.stage .owl{width:min(300px,70%)}
+.stage .bub{position:absolute;top:0;right:0;background:#fff;color:var(--ink);border-radius:22px;padding:10px 18px;font-size:clamp(18px,2.4vw,24px);box-shadow:0 6px 0 #0000001a}
+.sun{position:absolute;top:90px;right:6vw;width:clamp(70px,10vw,120px);aspect-ratio:1;border-radius:50%;background:light-dark(#ffd23f,#f2eed6);box-shadow:0 0 0 16px light-dark(#ffd23f40,#f2eed620)}
+.hills{position:absolute;left:0;right:0;bottom:-1px;height:150px;width:100%;z-index:1}
+
+/* jeux */
+.games{background:var(--near);color:#fff}
+.games h2,.games .lead{color:#fff}
+.games .lead{opacity:.9}
+.lv{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vw,28px);margin:28px 0 14px}
+.lv span{background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-size:.75em}
+.grid{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:16px}.g6{--c:6}.g4{--c:4}
+@media(max-width:1100px){.g6{--c:3}}
+@media(max-width:640px){.g6,.g4{--c:2}.gc b{font-size:20px}}
+.gc{border-radius:26px;padding:12px 12px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;box-shadow:0 8px 0 #00000026,inset 0 -6px 0 #0000001f;color:#fff}
+.gc .ic{width:100%;max-width:130px;aspect-ratio:1;background:#ffffffe6;border-radius:20px;display:grid;place-items:center;padding:10px;margin-bottom:6px}
+.gc .ic svg{width:100%;height:100%}
+.gc b{font-size:24px;line-height:1.1}
+.gc small{font-size:15px;line-height:1.35;opacity:.95}
+
+/* parents */
+.par{background:var(--deep);color:#fff}
+.par .lead{color:#c9d6f2}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;margin-top:10px}
+.pt h3{font-size:24px;margin:10px 0 6px;color:#ffd23f}
+.pt p{margin:0;color:#dfe7fb}
+.pt svg{width:48px;height:48px}
+
+/* installer */
+.inst .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+.card{background:light-dark(#eef7ff,#17254d);border-radius:26px;padding:22px}
+.card h3{font-size:26px;margin-bottom:8px}
+.card ol{margin:0 0 14px;padding-left:1.3em}
+.card li{margin:4px 0}
+.card .btn{font-size:18px;min-height:48px;padding:8px 20px}
+.card .tip{font-size:15px;color:var(--soft);margin:10px 0 0}
+kbd{font:inherit;background:light-dark(#fff,#0e1a3a);border-radius:8px;padding:0 6px;box-shadow:0 2px 0 #0002}
+
+footer{background:var(--near);color:#fff;text-align:center;padding:28px 16px;font-size:15px}
+footer a{color:#fff}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.stage{padding-bottom:120px}.stage .owl{width:200px}nav .links{display:none}.sun{top:70px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/"><img src="/icon-192.png" alt="">Hibou</a>
+  <div class="links"><a href="#jeux">Les jeux</a><a href="#parents">Parents</a><a href="#installer">Installer</a></div>
+</nav>
+
+<header class="band hero">
+  <div class="sun"></div>
+  <div class="in">
+    <div class="txt">
+      <h1>Les jeux de Hibou</h1>
+      <p>Dix petits jeux pour apprendre à compter, reconnaître les couleurs, les formes et les lettres, puis calculer au CP. Hibou parle à l'enfant et le félicite par son prénom.</p>
+      <div class="btns">
+        <a class="btn play" href="/jouer/"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/></svg>Jouer maintenant</a>
+        <a class="btn alt" href="#installer">Installer l'appli</a>
+      </div>
+    </div>
+    <div class="stage"><div class="owl">{{OWL}}</div><div class="bub">Coucou ! On joue ?</div></div>
+  </div>
+  <svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60C180 10 330 20 520 55S900 10 1200 40V150H0Z" fill="var(--far)"/>
+    <path d="M0 105C220 60 420 75 640 100S1000 70 1200 90V150H0Z" fill="var(--near)"/>
+  </svg>
+</header>
+
+<section class="band games" id="jeux">
+  <div class="in">
+    <h2>Dix jeux, deux niveaux</h2>
+    <p class="lead">Chaque partie compte cinq questions. Les consignes sont lues à voix haute : pas besoin de savoir lire pour jouer.</p>
+    <h3 class="lv">Les petits <span>4 à 6 ans</span></h3>
+    <div class="grid g6">{{G1}}</div>
+    <h3 class="lv">Le CP <span>6 à 7 ans</span></h3>
+    <div class="grid g4">{{G2}}</div>
+  </div>
+</section>
+
+<section class="band par" id="parents">
+  <div class="in">
+    <h2>Pour les parents</h2>
+    <p class="lead">Un jeu calme, pensé pour encourager l'enfant plutôt que le presser.</p>
+    <div class="pts">
+      <div class="pt"><svg viewBox="0 0 48 48"><path d="M8 19h8l10-8v26l-10-8H8z" fill="#ff8a1f"/><path d="M32 17q5 7 0 14M37 12q10 12 0 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Hibou parle</h3><p>Il lit chaque consigne et chaque bulle, félicite l'enfant par son prénom et donne un indice en cas d'erreur.</p></div>
+      <div class="pt"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M15 24l6 6 12-13" fill="none" stroke="#2fb34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Pas de chrono, pas d'échec</h3><p>On réessaie autant qu'on veut. Chaque bonne réponse donne une étoile, cinq étoiles font une fête.</p></div>
+      <div class="pt"><svg viewBox="0 0 48 48"><rect x="11" y="21" width="26" height="20" rx="4" fill="#ffd23f"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#fff" stroke-width="3.5"/></svg><h3>Sans pub, sans compte</h3><p>Aucune donnée n'est envoyée. Le prénom et les étoiles restent sur l'appareil de l'enfant.</p></div>
+      <div class="pt"><svg viewBox="0 0 48 48"><path d="M6 20q18-16 36 0M12 27q12-10 24 0M18 34q6-5 12 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M8 8l32 32" stroke="#ff8a1f" stroke-width="4" stroke-linecap="round"/></svg><h3>Marche hors ligne</h3><p>Une fois installé ou ouvert une première fois, le jeu fonctionne sans internet, en voiture comme en vacances.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band inst" id="installer">
+  <div class="in">
+    <h2>Installer Hibou</h2>
+    <p class="lead">Le jeu marche dans n'importe quel navigateur. Pour l'avoir avec son icône sur l'écran d'accueil :</p>
+    <div class="cols">
+      <div class="card"><h3>iPhone et iPad</h3><ol><li>Ouvre ce site dans <b>Safari</b>, page <a href="/jouer/">Jouer</a>.</li><li>Touche <kbd>Partager</kbd> puis <kbd>Sur l'écran d'accueil</kbd>.</li><li>Hibou apparaît avec les autres applis.</li></ol><p class="tip">Pour entendre Hibou, coupe le mode silencieux et monte le volume.</p></div>
+      <div class="card"><h3>Android</h3><ol><li>Télécharge l'application.</li><li>Ouvre le fichier et autorise l'installation.</li><li>Hibou parle avec la voix Google du téléphone.</li></ol><a class="btn play" href="/JeuxDeHibou.apk" download>Télécharger l'APK</a><p class="tip">Ou, dans Chrome : menu <kbd>⋮</kbd> puis <kbd>Installer l'application</kbd>.</p></div>
+      <div class="card"><h3>Ordinateur</h3><ol><li>Ouvre la page <a href="/jouer/">Jouer</a> dans Chrome ou Edge.</li><li>Clique sur l'icône d'installation dans la barre d'adresse.</li><li>Le jeu s'ouvre dans sa propre fenêtre.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<footer>Les jeux de Hibou · gratuit, sans publicité · <a href="/jouer/">Jouer maintenant</a></footer>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+</body>
+</html>
