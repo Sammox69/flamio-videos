@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les jeux de Hibou</title>
-<meta name="claude:search" content="Jeu éducatif pour enfants de 4 à 7 ans, en français, guidé par un hibou qui parle. Au début, Hibou demande le prénom de l'enfant pour le féliciter. Dix mini-jeux : compter, couleurs, formes, lettres, comparer des quantités et suites logiques pour les petits ; additions, soustractions, compléments à 10 et dizaines pour le CP. Grandes cartes à toucher, étoiles à gagner, voix et sons, décor de collines et de ciel. Jeu maternelle, jeu d'apprentissage, jeu pour tablette.">
+<meta name="claude:search" content="Jeu éducatif pour enfants de 4 à 7 ans, en français, guidé par un hibou qui parle. Hibou parle et lit à voix haute le texte de sa bulle. Au début, il demande le prénom de l'enfant pour le féliciter. Dix mini-jeux : compter, couleurs, formes, lettres, comparer des quantités et suites logiques pour les petits ; additions, soustractions, compléments à 10 et dizaines pour le CP. Grandes cartes à toucher, étoiles à gagner, voix et sons, décor de collines et de ciel. Jeu maternelle, jeu d'apprentissage, jeu pour tablette.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@ svg{display:block}
 #home h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:8px 0 0;font-weight:800;text-align:center}
 #home .hero{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
 #home .hero .owl{width:clamp(90px,18vw,150px)}
-.bub{position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:10px 18px;font-size:clamp(19px,3.6vw,28px);box-shadow:0 6px 0 #0000001a;max-width:min(520px,70vw)}
+.bub{cursor:pointer;position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:10px 18px;font-size:clamp(19px,3.6vw,28px);box-shadow:0 6px 0 #0000001a;max-width:min(520px,70vw)}
 .bub::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid #fff;border-left:0}
 .games{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(10px,2vw,20px);width:100%;max-width:980px}
 .gc{border-radius:28px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 0 #00000026,inset 0 -6px 0 #0000001f;color:#fff;font-size:clamp(18px,2.6vw,26px);transition:transform .15s}
@@ -76,6 +76,10 @@ main{flex:1;width:100%;max-width:980px;display:flex;flex-direction:column;justif
 .c.ok{background:#e4f8e1;box-shadow:0 8px 0 var(--good),0 0 0 6px var(--good);animation:pop .5s}
 .c.no{animation:shake .45s;opacity:.5}
 .hop{animation:hop .6s}
+.owl .bk{transform-box:fill-box;transform-origin:50% 0}
+.talking .owl .bk{animation:beak .22s ease-in-out infinite alternate}
+.talking .bub{box-shadow:0 6px 0 #0000001a,0 0 0 4px #ffffffa0}
+@keyframes beak{to{transform:scaleY(1.55)}}
 .scr{overflow-y:auto}
 #home .lv{font-size:clamp(20px,3.4vw,28px);margin:14px 0 8px;width:100%;max-width:980px;display:flex;align-items:center;gap:10px}
 #home .lv span{background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-size:.8em;box-shadow:0 4px 0 #0000001a}
@@ -138,7 +142,7 @@ main{flex:1;width:100%;max-width:980px;display:flex;flex-direction:column;justif
   <h1 style="font-size:clamp(34px,7vw,56px);line-height:1.05;margin:8px 0 0;font-weight:800;text-align:center">Les jeux de Hibou</h1>
   <div class="hero" style="display:flex;align-items:center;gap:12px;margin:10px 0 16px">
     <div class="owl" id="hOwl" style="width:clamp(90px,18vw,150px)"></div>
-    <div class="bub">Bonjour ! Comment tu t'appelles ?</div>
+    <div class="bub" id="helloBub">Bonjour ! Comment tu t'appelles ?</div>
   </div>
   <form class="hi" id="hiForm" autocomplete="off">
     <label for="nm">Ton prénom</label>
@@ -158,7 +162,7 @@ main{flex:1;width:100%;max-width:980px;display:flex;flex-direction:column;justif
   <div class="games" id="g1"></div>
   <h2 class="lv">Le CP <span>6 à 7 ans</span></h2>
   <div class="games" id="g2"></div>
-  <p class="note">Monte le son pour entendre Hibou.</p>
+  <p class="note" id="vnote">Monte le son pour entendre Hibou. Touche une bulle pour la réécouter.</p>
   <div class="chip" style="margin-top:10px"><span id="chipStar"></span><span>Mes étoiles : <span id="total">0</span></span></div>
   <button class="lnk" id="chg" type="button">Changer de prénom</button>
 </section>
@@ -208,7 +212,7 @@ const owl=()=>`<svg viewBox="0 0 120 132">
 <circle cx="41" cy="52" r="19" fill="#fff"/><circle cx="79" cy="52" r="19" fill="#fff"/>
 <circle cx="44" cy="54" r="9" fill="#173063"/><circle cx="76" cy="54" r="9" fill="#173063"/>
 <circle cx="47" cy="50" r="3" fill="#fff"/><circle cx="79" cy="50" r="3" fill="#fff"/>
-<path d="M53 66h14l-7 11z" fill="#ff8a1f"/>
+<path class="bk" d="M53 66h14l-7 11z" fill="#ff8a1f"/>
 <path d="M44 122q4-7 8 0M68 122q4-7 8 0" fill="none" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"/>
 <ellipse cx="34" cy="30" rx="8" ry="4" fill="#ffffff2e" transform="rotate(-30 34 30)"/>
 </svg>`;
@@ -270,7 +274,7 @@ const GAMES={
    const L=t.length*2+(t.length>2?1:2),seq=Array.from({length:L},(_,i)=>idx(t[i%t.length])),ans=idx(t[L%t.length]);
    const opts=shuffle([...new Set([...t].map(idx)),3].filter((v,i,a)=>a.indexOf(v)===i));
    return{say:`Qu'est-ce qui vient après ?`,show:seq.map(i=>`<span class="pc">${it(i)}</span>`).join('')+`<span class="pc qm">?</span>`,ans:it(ans),
-    ch:opts.map(i=>({h:it(i),ok:i===ans,no:'Regarde bien la suite, et essaie encore !'})),win:'Tu as trouvé la suite !'}}},
+    ch:opts.map(i=>({h:it(i),ok:i===ans,no:'Regarde bien la suite !'})),win:'Tu as trouvé la suite !'}}},
  additions:{lv:2,name:'Additions',bg:'#0f8a7a',icon:()=>`<svg viewBox="0 0 100 100" font-family="Baloo 2,system-ui" font-weight="800" text-anchor="middle"><text x="50" y="66" font-size="44" fill="#173063">2<tspan fill="#ff8a1f">+</tspan>3</text></svg>`,
   make(q){const mx=q<2?5:q<4?10:20,s=2+rnd(mx-1),a=1+rnd(s-1),b=s-a,k=pick(Object.keys(OBJ),1)[0],pl=OBJ[k].pl;
    return{say:`Combien font ${a} plus ${b} ?`,cls:s>10?'sm':'',ans:s,show:`<span class="grp">${objs(k,a)}</span><b class="op">+</b><span class="grp">${objs(k,b)}</span><div class="eqn">${a} + ${b} = <span class="qm">?</span></div>`,
@@ -298,9 +302,17 @@ const GAMES={
 
 /* voix et sons */
 let voice=null;
-const loadV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==='fr-FR')||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}};
+const loadV=()=>{try{const sc=x=>(/^fr[-_]FR/i.test(x.lang)?4:0)+(/natural|neural|online|premium|enhanced|google|amélie|amelie|audrey|aurélie|marie|denise|thomas|hortense|julie/i.test(x.name)?3:0)+(x.localService?0:1);
+ voice=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)).sort((a,b)=>sc(b)-sc(a))[0]||null}catch(e){}};
 try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
-const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u)}catch(e){}};
+const talking=on=>document.body.classList.toggle('talking',on);
+let sayT=0;
+const speak=t=>{try{const ss=speechSynthesis;ss.cancel();clearTimeout(sayT);talking(false);
+ const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.92;u.pitch=1.25;
+ u.onstart=()=>talking(true);u.onend=u.onerror=()=>talking(false);
+ sayT=setTimeout(()=>ss.speak(u),60)}catch(e){}};
+/* le hibou dit exactement le texte de sa bulle */
+const talk=(t,el)=>{(el||$('#say')).textContent=t;speak(t)};
 let ac=null;
 const tone=(notes,type)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;for(const[f,d]of notes){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05);t+=d*.75}}catch(e){}};
 const yay=()=>tone([[523,.14],[659,.14],[784,.14],[1047,.3]]);
@@ -308,37 +320,39 @@ const oops=()=>tone([[300,.18],[220,.3]],'triangle');
 const tick=n=>tone([[440+n*40,.12]]);
 
 /* état */
-let state={total:0},game=null,q=0,cur=null,lock=false,counted=0;
+let tok=0,state={total:0},game=null,q=0,cur=null,lock=false,counted=0;
 const save=()=>{try{localStorage.setItem('hibou-etoiles',String(state.total));localStorage.setItem('hibou-prenom',state.name||'')}catch(e){}};
 const nm=()=>state.name?', '+state.name:'';
 const cleanName=v=>{v=v.replace(/\s+/g,' ').trim().slice(0,20);return v?v[0].toUpperCase()+v.slice(1):''};
-function hello(){show('hello');$('#end').classList.remove('on');$('#nm').value=state.name||'';setTimeout(()=>{try{$('#nm').focus()}catch(e){}},50)}
-function setName(v){state.name=cleanName(v);save();home();bounce($('#homeOwl'));speak(state.name?`Bonjour ${state.name} ! Je suis Hibou. Choisis un jeu !`:'Bonjour ! Je suis Hibou. Choisis un jeu !')}
+function hello(){tok++;show('hello');talk("Bonjour ! Comment tu t'appelles ?",$('#helloBub'));$('#end').classList.remove('on');$('#nm').value=state.name||'';setTimeout(()=>{try{$('#nm').focus()}catch(e){}},50)}
+function setName(v){state.name=cleanName(v);save();home();bounce($('#homeOwl'));talk(`Bonjour${nm()} ! Je suis Hibou. Choisis un jeu !`,$('#homeBub'))}
 const bounce=el=>{el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')};
 
 const show=id=>{for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id)};
 const renderProg=popI=>{$('#prog').innerHTML=Array.from({length:5},(_,i)=>i<q?starSvg('#ffd21f','#e8a400'):starSvg('#ffffff80','#ffffffcc')).join('');if(popI!=null)$('#prog').children[popI].classList.add('pop')};
 
-function home(){show('home');$('#homeBub').textContent=state.name?`Coucou ${state.name} ! On joue ensemble ?`:'Coucou ! On joue ensemble ?';$('#end').classList.remove('on');$('#total').textContent=state.total;try{speechSynthesis.cancel()}catch(e){}}
-function start(k){game=k;q=0;show('play');renderProg();next()}
+function home(){tok++;show('home');talk(`Coucou${state.name?' '+state.name:''} ! On joue ensemble ?`,$('#homeBub'));$('#end').classList.remove('on');$('#total').textContent=state.total}
+function start(k){tok++;game=k;q=0;show('play');renderProg();next()}
 function next(){
  lock=false;counted=0;cur=GAMES[game].make(q);
  $('#say').textContent=cur.say;
  $('#show').innerHTML=cur.show||'';$('#show').className=cur.cls||'';
  const ch=$('#ch');ch.style.setProperty('--n',cur.ch.length);ch.className=cur.ch.length===4?'g4':'';
  ch.innerHTML=cur.ch.map((c,i)=>`<button class="c${cur.grp?' grpc':''}" data-i="${i}">${c.h}</button>`).join('');
- speak(cur.say);
+ talk(cur.say);
 }
+/* question suivante quand Hibou a fini de parler */
+function after(fn){const k=tok,t0=Date.now(),w=()=>{if(k!==tok)return;let sp=false;try{sp=speechSynthesis.speaking}catch(e){}const d=Date.now()-t0;if(d>1800&&(!sp||d>8000))fn();else setTimeout(w,200)};setTimeout(w,200)}
 function choose(b){
  if(lock)return;const c=cur.ch[+b.dataset.i];
  if(c.ok){
   lock=true;b.classList.add('ok');yay();q++;state.total++;save();renderProg(q-1);
   const qm=$('#show .qm');if(qm&&cur.ans!=null)qm.innerHTML=cur.ans;if(cur.fill)cur.fill();
-  const p=PRAISE[rnd(PRAISE.length)].slice(0,-2)+nm()+' !';$('#say').textContent=p+' '+cur.win;speak(p+' '+cur.win);bounce($('#gOwl'));
-  setTimeout(q<5?next:finish,2300);
+  const p=PRAISE[rnd(PRAISE.length)].slice(0,-2)+nm()+' !';talk(p+' '+cur.win);bounce($('#gOwl'));
+  after(q<5?next:finish);
  }else{
   b.classList.remove('no');void b.offsetWidth;b.classList.add('no');oops();
-  $('#say').textContent='Essaie encore'+nm()+' !';speak(c.no);
+  talk(c.no+' Essaie encore'+nm()+' !');
  }
 }
 function finish(){
@@ -369,11 +383,15 @@ $('#back').addEventListener('click',home);
 $('#again').addEventListener('click',()=>speak(cur?cur.say:''));
 $('#replay').addEventListener('click',()=>{$('#end').classList.remove('on');start(game)});
 $('#menu').addEventListener('click',home);
-$('#homeOwl').addEventListener('click',()=>{bounce($('#homeOwl'));speak('Coucou'+nm()+' ! Je suis Hibou. Choisis un jeu !')});
+$('#homeOwl').addEventListener('click',()=>{bounce($('#homeOwl'));talk('Coucou'+nm()+' ! Je suis Hibou. Choisis un jeu !',$('#homeBub'))});
 
 $('#hiForm').addEventListener('submit',e=>{e.preventDefault();setName($('#nm').value)});
 $('#noName').addEventListener('click',()=>setName(''));
 $('#chg').addEventListener('click',hello);
+document.addEventListener('click',e=>{const b=e.target.closest('.bub');if(b)speak(b.textContent)});
+let heard=false;
+document.addEventListener('pointerdown',e=>{if(heard)return;heard=true;if(e.target.closest('button,.bub'))return;const b=document.querySelector('.scr.on .bub');if(b)speak(b.textContent)},true);
+setTimeout(()=>{let ok=false;try{ok=speechSynthesis.getVoices().some(x=>/^fr/i.test(x.lang))}catch(e){}if(!ok)$('#vnote').textContent="Cet appareil n'a pas de voix française : Hibou parlera seulement dans sa bulle."},2500);
 const boot=d=>{let t=d&&d.total,n=d&&d.name;
  try{if(t==null)t=+localStorage.getItem('hibou-etoiles')||0;if(n==null)n=localStorage.getItem('hibou-prenom')}catch(e){}
  state.total=t||0;state.name=cleanName(n||'');
