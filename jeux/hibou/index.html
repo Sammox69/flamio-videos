@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les jeux de Hibou</title>
-<meta name="claude:search" content="Jeu éducatif pour enfants de 4 à 6 ans, en français, guidé par un hibou qui parle. Quatre mini-jeux : compter des objets, reconnaître les couleurs, trouver les formes et toucher la bonne lettre. Grandes cartes à toucher, étoiles à gagner, voix et sons, décor de collines et de ciel. Jeu maternelle, jeu d'apprentissage, jeu pour tablette.">
+<meta name="claude:search" content="Jeu éducatif pour enfants de 4 à 7 ans, en français, guidé par un hibou qui parle. Dix mini-jeux : compter, couleurs, formes, lettres, comparer des quantités et suites logiques pour les petits ; additions, soustractions, compléments à 10 et dizaines pour le CP. Grandes cartes à toucher, étoiles à gagner, voix et sons, décor de collines et de ciel. Jeu maternelle, jeu d'apprentissage, jeu pour tablette.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -37,8 +37,8 @@ svg{display:block}
 #home .hero .owl{width:clamp(90px,18vw,150px)}
 .bub{position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:10px 18px;font-size:clamp(19px,3.6vw,28px);box-shadow:0 6px 0 #0000001a;max-width:min(520px,70vw)}
 .bub::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid #fff;border-left:0}
-.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,20px);width:100%;max-width:980px}
-.gc{border-radius:28px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 0 #00000026,inset 0 -6px 0 #0000001f;color:#fff;font-size:clamp(20px,3.2vw,28px);transition:transform .15s}
+.games{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(10px,2vw,20px);width:100%;max-width:980px}
+.gc{border-radius:28px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 0 #00000026,inset 0 -6px 0 #0000001f;color:#fff;font-size:clamp(18px,2.6vw,26px);transition:transform .15s}
 .gc:hover{transform:translateY(-3px)}.gc:active{transform:translateY(3px)}
 .gc .ic{width:100%;max-width:150px;aspect-ratio:1;background:#ffffffe6;border-radius:20px;display:grid;place-items:center;padding:10px}
 .gc .ic svg{width:100%;height:100%}
@@ -70,6 +70,30 @@ main{flex:1;width:100%;max-width:980px;display:flex;flex-direction:column;justif
 .c.ok{background:#e4f8e1;box-shadow:0 8px 0 var(--good),0 0 0 6px var(--good);animation:pop .5s}
 .c.no{animation:shake .45s;opacity:.5}
 .hop{animation:hop .6s}
+.scr{overflow-y:auto}
+#home .lv{font-size:clamp(20px,3.4vw,28px);margin:14px 0 8px;width:100%;max-width:980px;display:flex;align-items:center;gap:10px}
+#home .lv span{background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-size:.8em;box-shadow:0 4px 0 #0000001a}
+#show.sm .obj{width:clamp(30px,5.5vw,52px)}
+.grp{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;border:3px dashed #17306340;border-radius:18px;max-width:100%}
+.op{font-size:clamp(40px,7vw,64px);color:var(--accent);align-self:center;line-height:1}
+.eqn{flex-basis:100%;text-align:center;color:var(--ink);font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.15}
+.qm{display:inline-block;min-width:1.4em;padding:0 .15em;border-radius:14px;background:#ffe9d1;color:var(--accent)}
+.obj.x svg{opacity:.35}
+.obj.x::after{content:"";position:absolute;inset:8%;background:linear-gradient(45deg,transparent 44%,#e8372f 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#e8372f 44% 56%,transparent 56%)}
+.c.grpc{padding:7%}
+.c .mini{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:3%;width:100%;height:100%}
+.c .mini svg{width:28%;height:auto}
+.pc{width:clamp(30px,9.5vw,76px);aspect-ratio:1;display:grid;place-items:center}
+.pc.qm{min-width:0;padding:0;overflow:hidden;line-height:1;border:4px dashed var(--accent);font-size:clamp(18px,4vw,40px)}
+.tf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#173063;padding:6px;border-radius:14px;width:min(100%,440px)}
+.tf i{aspect-ratio:1;background:#fff;border-radius:8px;display:grid;place-items:center}
+.tf i::after{content:"";width:68%;aspect-ratio:1;border-radius:50%}
+.tf i.on::after{background:#e8372f}.tf i.add::after{background:#2f6fe8;animation:pop .5s}
+.blk{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,12px);flex-wrap:wrap;justify-content:center}
+.b10,.u{display:flex;flex-direction:column-reverse;gap:2px;width:clamp(14px,min(2.4vw,2.6vh),22px)}
+.b10{background:#1a7d34;padding:2px;border-radius:5px}
+.b10 i,.u i{display:block;aspect-ratio:1;border-radius:3px;background:#3cc764}
+.u i{background:#ff8a1f;box-shadow:inset 0 -3px 0 #0002}
 
 /* fin */
 #end{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:#0d1a3a99;padding:16px}
@@ -86,7 +110,9 @@ main{flex:1;width:100%;max-width:980px;display:flex;flex-direction:column;justif
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(max-width:640px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.gc .ic{max-width:110px}#ch.g4{--n:2!important}.c{max-height:22vh}#home .hero{margin:2px 0 8px}}
+#g1{--c:6}#g2{--c:4}
+@media(max-width:900px){#g1{--c:3}}
+@media(max-width:640px){#g1,#g2{--c:2}.gc .ic{max-width:110px}#ch.g4{--n:2!important}.c{max-height:22vh}#home .hero{margin:2px 0 8px}}
 @media(max-height:560px){.gc .ic{max-width:80px}#home h1{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -108,8 +134,11 @@ main{flex:1;width:100%;max-width:980px;display:flex;flex-direction:column;justif
     <button class="owl" id="homeOwl" aria-label="Hibou" style="background:none;padding:0"></button>
     <div class="bub">Coucou ! On joue ensemble ?</div>
   </div>
-  <div class="games" id="games"></div>
-  <p class="note">Pour les 4 à 6 ans. Monte le son pour entendre Hibou.</p>
+  <h2 class="lv">Les petits <span>4 à 6 ans</span></h2>
+  <div class="games" id="g1"></div>
+  <h2 class="lv">Le CP <span>6 à 7 ans</span></h2>
+  <div class="games" id="g2"></div>
+  <p class="note">Monte le son pour entendre Hibou.</p>
   <div class="chip" style="margin-top:10px"><span id="chipStar"></span><span>Mes étoiles : <span id="total">0</span></span></div>
 </section>
 
@@ -187,6 +216,12 @@ const shapeSvg=(k,c)=>{const s=`fill="${c}" stroke="#00000030" stroke-width="4" 
 })[k]+'</svg>'};
 const SH={rond:'le rond',carre:'le carré',triangle:'le triangle',etoile:"l'étoile",coeur:'le cœur',losange:'le losange',rectangle:'le rectangle'};
 
+const inner=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,'');
+const g=(svg,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${inner(svg)}</g>`;
+const objs=(k,n,cls='')=>Array.from({length:n},()=>`<button class="obj ${cls}" aria-label="${k}">${OBJ[k].svg()}</button>`).join('');
+const numOpts=(n,max)=>shuffle([n,...pick([n-3,n-2,n-1,n+1,n+2,n+3].filter(v=>v>=0&&v<=max),3)]);
+const numH=v=>`<b class="num" style="color:${Object.values(COL)[v%7]}">${v}</b>`;
+
 const PRAISE=['Bravo !','Super !','Génial !','Bien joué !','Excellent !','Tu es fort !','Youpi !'];
 
 const GAMES={
@@ -203,7 +238,41 @@ const GAMES={
    return{say:`Trouve ${SH[t]}`,ch:shuffle(s).map((x,i)=>({h:shapeSvg(x,cs[i]),ok:x===t,no:`Ça, c'est ${SH[x]}. Cherche ${SH[t]} !`})),win:`Oui, c'est ${SH[t]} !`}}},
  lettres:{name:'Lettres',bg:'#8a4fd8',icon:()=>`<svg viewBox="0 0 100 100" font-family="Baloo 2,system-ui" font-weight="800" font-size="46"><text x="8" y="52" fill="#e8372f">A</text><text x="52" y="52" fill="#2f6fe8">B</text><text x="30" y="94" fill="#2fb34a">C</text></svg>`,
   make(){const l=pick([...'ABCDEFGHIJKLMNOPRSTUVZ'],4),t=l[0],cs=pick(Object.values(COL).slice(0,7),4);
-   return{say:`Touche la lettre ${t}`,ch:shuffle(l).map((x,i)=>({h:`<b class="let" style="color:${cs[i]}">${x}</b>`,ok:x===t,no:`Ça, c'est la lettre ${x}. Cherche la lettre ${t} !`})),win:`Oui, c'est la lettre ${t} !`}}}
+   return{say:`Touche la lettre ${t}`,ch:shuffle(l).map((x,i)=>({h:`<b class="let" style="color:${cs[i]}">${x}</b>`,ok:x===t,no:`Ça, c'est la lettre ${x}. Cherche la lettre ${t} !`})),win:`Oui, c'est la lettre ${t} !`}}},
+ comparer:{name:'Comparer',bg:'#d9467f',icon:()=>`<svg viewBox="0 0 100 100">${g(OBJ.pomme.svg(),6,30,.36)}<path d="M48 12v76" stroke="#17306340" stroke-width="3" stroke-dasharray="6 5"/>${g(OBJ.pomme.svg(),54,10,.36)+g(OBJ.pomme.svg(),54,50,.36)}</svg>`,
+  make(q){const k=pick(Object.keys(OBJ),1)[0],pl=OBJ[k].pl,gap=q<2?3:1;let a,b;do{a=1+rnd(10);b=1+rnd(10)}while(Math.abs(a-b)<gap);
+   const m=rnd(2)?'plus':'moins',t=m==='plus'?Math.max(a,b):Math.min(a,b);
+   return{say:`Où y a-t-il le ${m} de ${pl} ?`,grp:1,ch:[a,b].map(v=>({h:`<span class="mini">${Array.from({length:v},()=>OBJ[k].svg()).join('')}</span>`,ok:v===t,no:`Non, ici il y en a ${v}. Compte bien !`})),win:`Oui, ici il y en a ${t} !`}}},
+ suites:{name:'Suites',bg:'#14a3b8',icon:()=>`<svg viewBox="0 0 100 100">${g(shapeSvg('rond',COL.rouge),2,36,.28)+g(shapeSvg('carre',COL.bleu),36,36,.28)+g(shapeSvg('rond',COL.rouge),70,36,.28)}<text x="50" y="92" text-anchor="middle" font-size="30" font-weight="800" fill="#14a3b8" font-family="Baloo 2,system-ui">? ? ?</text></svg>`,
+  make(q){const ts=q<2?['AB']:q<4?['AB','AAB','ABB']:['ABC','AABB','ABB','ABC'],t=pick(ts,1)[0];
+   const s=pick(Object.keys(SH),4),c=pick(Object.values(COL),4),it=i=>shapeSvg(s[i],c[i]),idx=ch=>ch.charCodeAt(0)-65;
+   const L=t.length*2+(t.length>2?1:2),seq=Array.from({length:L},(_,i)=>idx(t[i%t.length])),ans=idx(t[L%t.length]);
+   const opts=shuffle([...new Set([...t].map(idx)),3].filter((v,i,a)=>a.indexOf(v)===i));
+   return{say:`Qu'est-ce qui vient après ?`,show:seq.map(i=>`<span class="pc">${it(i)}</span>`).join('')+`<span class="pc qm">?</span>`,ans:it(ans),
+    ch:opts.map(i=>({h:it(i),ok:i===ans,no:'Regarde bien la suite, et essaie encore !'})),win:'Tu as trouvé la suite !'}}},
+ additions:{lv:2,name:'Additions',bg:'#0f8a7a',icon:()=>`<svg viewBox="0 0 100 100" font-family="Baloo 2,system-ui" font-weight="800" text-anchor="middle"><text x="50" y="66" font-size="44" fill="#173063">2<tspan fill="#ff8a1f">+</tspan>3</text></svg>`,
+  make(q){const mx=q<2?5:q<4?10:20,s=2+rnd(mx-1),a=1+rnd(s-1),b=s-a,k=pick(Object.keys(OBJ),1)[0],pl=OBJ[k].pl;
+   return{say:`Combien font ${a} plus ${b} ?`,cls:s>10?'sm':'',ans:s,show:`<span class="grp">${objs(k,a)}</span><b class="op">+</b><span class="grp">${objs(k,b)}</span><div class="eqn">${a} + ${b} = <span class="qm">?</span></div>`,
+    ch:numOpts(s,20).map(v=>({h:numH(v),ok:v===s,no:`Non, ce n'est pas ${v}. Tu peux toucher les ${pl} pour les compter !`})),win:`${a} plus ${b}, ça fait ${s} !`}}},
+ soustractions:{lv:2,name:'Soustractions',bg:'#f0682a',icon:()=>`<svg viewBox="0 0 100 100" font-family="Baloo 2,system-ui" font-weight="800" text-anchor="middle"><text x="50" y="66" font-size="44" fill="#173063">5<tspan fill="#f0682a">−</tspan>2</text></svg>`,
+  make(q){const mx=q<2?5:q<4?10:20,a=2+rnd(mx-1),b=1+rnd(a-1),r=a-b,k=pick(Object.keys(OBJ),1)[0],pl=OBJ[k].pl;
+   return{say:`J'ai ${a} ${pl}. J'en enlève ${b}. Combien en reste-t-il ?`,cls:a>10?'sm':'',ans:r,show:`<span class="grp">${objs(k,r)}${objs(k,b,'x done')}</span><div class="eqn">${a} − ${b} = <span class="qm">?</span></div>`,
+    ch:numOpts(r,20).map(v=>({h:numH(v),ok:v===r,no:`Non, ce n'est pas ${v}. Compte les ${pl} qui restent !`})),win:`${a} moins ${b}, ça fait ${r} !`}}},
+ dix:{lv:2,name:'Faire 10',bg:'#5b5bd6',icon:()=>`<svg viewBox="0 0 100 100"><rect x="4" y="26" width="92" height="40" rx="6" fill="#173063"/>${Array.from({length:10},(_,i)=>`<rect x="${8+(i%5)*17.6}" y="${30+Math.floor(i/5)*17}" width="15" height="15" rx="3" fill="#fff"/><circle cx="${15.5+(i%5)*17.6}" cy="${37.5+Math.floor(i/5)*17}" r="5" fill="${i<7?'#e8372f':'#2f6fe8'}"/>`).join('')}<text x="50" y="94" text-anchor="middle" font-size="24" font-weight="800" fill="#5b5bd6" font-family="Baloo 2,system-ui">= 10</text></svg>`,
+  make(){const n=1+rnd(9),r=10-n;
+   return{say:`Il y a ${n} ${n>1?'points rouges':'point rouge'}. Combien en manque-t-il pour faire 10 ?`,ans:r,
+    show:`<div class="tf">${Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div class="eqn">${n} + <span class="qm">?</span> = 10</div>`,
+    fill(){document.querySelectorAll('.tf i:not(.on)').forEach(e=>e.classList.add('add'))},
+    ch:numOpts(r,10).map(v=>({h:numH(v),ok:v===r,no:`Non. ${n} plus ${v}, ça fait ${n+v}. Compte les cases vides !`})),win:`${n} plus ${r}, ça fait 10 !`}}},
+ dizaines:{lv:2,name:'Dizaines',bg:'#2a8f4a',icon:()=>`<svg viewBox="0 0 100 100">${[14,32,50].map(x=>`<rect x="${x}" y="8" width="14" height="84" rx="3" fill="#1a7d34"/>${Array.from({length:10},(_,i)=>`<rect x="${x+2}" y="${10+i*8.2}" width="10" height="7" rx="1.5" fill="#3cc764"/>`).join('')}`).join('')}${[0,1,2,3].map(i=>`<rect x="72" y="${80-i*12}" width="12" height="11" rx="2" fill="#ff8a1f"/>`).join('')}</svg>`,
+  make(q){const t=1+rnd(q<2?3:9),u=rnd(10),n=t*10+u;
+   const alt=[u>0&&u!==t?u*10+t:0,n+10,n-10,n+1,n-1].filter(v=>v>0&&v<100&&v!==n);
+   const o=shuffle([n,...pick([...new Set(alt)],3)]);
+   const col=(c,m)=>`<span class="${c}">${'<i></i>'.repeat(m)}</span>`;
+   return{say:'Combien y a-t-il de cubes ? Une barre, c\'est dix.',ans:n,
+    show:`<div class="blk">${col('b10',10).repeat(t)}${u?col('u',u):''}</div><div class="eqn"><span class="qm">?</span></div>`,
+    ch:o.map(v=>({h:numH(v),ok:v===n,no:`Non, ce n'est pas ${v}. Compte d'abord les barres de dix, puis les cubes !`})),
+    win:`${t} dizaine${t>1?'s':''} et ${u} unité${u>1?'s':''}, ça fait ${n} !`}}}
 };
 
 /* voix et sons */
@@ -228,17 +297,18 @@ const renderProg=popI=>{$('#prog').innerHTML=Array.from({length:5},(_,i)=>i<q?st
 function home(){show('home');$('#end').classList.remove('on');$('#total').textContent=state.total;try{speechSynthesis.cancel()}catch(e){}}
 function start(k){game=k;q=0;show('play');renderProg();next()}
 function next(){
- lock=false;counted=0;cur=GAMES[game].make();
+ lock=false;counted=0;cur=GAMES[game].make(q);
  $('#say').textContent=cur.say;
- $('#show').innerHTML=cur.show||'';
+ $('#show').innerHTML=cur.show||'';$('#show').className=cur.cls||'';
  const ch=$('#ch');ch.style.setProperty('--n',cur.ch.length);ch.className=cur.ch.length===4?'g4':'';
- ch.innerHTML=cur.ch.map((c,i)=>`<button class="c" data-i="${i}">${c.h}</button>`).join('');
+ ch.innerHTML=cur.ch.map((c,i)=>`<button class="c${cur.grp?' grpc':''}" data-i="${i}">${c.h}</button>`).join('');
  speak(cur.say);
 }
 function choose(b){
  if(lock)return;const c=cur.ch[+b.dataset.i];
  if(c.ok){
   lock=true;b.classList.add('ok');yay();q++;state.total++;save();renderProg(q-1);
+  const qm=$('#show .qm');if(qm&&cur.ans!=null)qm.innerHTML=cur.ans;if(cur.fill)cur.fill();
   const p=PRAISE[rnd(PRAISE.length)];$('#say').textContent=p+' '+cur.win;speak(p+' '+cur.win);bounce($('#gOwl'));
   setTimeout(q<5?next:finish,2300);
  }else{
@@ -260,10 +330,13 @@ function finish(){
 /* rendu de l'accueil */
 for(const id of ['homeOwl','gOwl','eOwl'])$('#'+id).innerHTML=owl();
 $('#chipStar').innerHTML=starSvg('#ffd21f','#e8a400');
-$('#games').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="gc" data-g="${k}" style="background:${g.bg}"><span class="ic">${g.icon()}</span>${g.name}</button>`).join('');
+const card=([k,x])=>`<button class="gc" data-g="${k}" style="background:${x.bg}"><span class="ic">${x.icon()}</span>${x.name}</button>`;
+const E=Object.entries(GAMES);
+$('#g1').innerHTML=E.filter(e=>!e[1].lv).map(card).join('');
+$('#g2').innerHTML=E.filter(e=>e[1].lv===2).map(card).join('');
 
 /* événements */
-$('#games').addEventListener('click',e=>{const b=e.target.closest('.gc');if(b)start(b.dataset.g)});
+for(const id of ['#g1','#g2'])$(id).addEventListener('click',e=>{const b=e.target.closest('.gc');if(b)start(b.dataset.g)});
 $('#ch').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)choose(b)});
 $('#show').addEventListener('click',e=>{const b=e.target.closest('.obj');if(!b||b.classList.contains('done'))return;counted++;b.classList.add('done');b.insertAdjacentHTML('beforeend',`<b>${counted}</b>`);tick(counted);speak(String(counted))});
 $('#back').addEventListener('click',home);
