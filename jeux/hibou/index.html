@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les jeux de Hibou</title>
+<meta name="claude:search" content="Jeu éducatif pour enfants de 4 à 6 ans, en français, guidé par un hibou qui parle. Quatre mini-jeux : compter des objets, reconnaître les couleurs, trouver les formes et toucher la bonne lettre. Grandes cartes à toucher, étoiles à gagner, voix et sons, décor de collines et de ciel. Jeu maternelle, jeu d'apprentissage, jeu pour tablette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky1:light-dark(#7cc8f2,#0e1d44);--sky2:light-dark(#d9f1ff,#2b3f78);
+--far:light-dark(#a8dc86,#2d5a48);--near:light-dark(#69bb48,#1e4433);
+--sun:light-dark(#ffd23f,#f2eed6);--cloud:light-dark(#ffffffd9,#ffffff26);
+--title:light-dark(#173063,#ffffff);--ink:#173063;--accent:#ff8a1f;--good:#2fb34a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(var(--sky1),var(--sky2) 75%);color:var(--title);font:700 17px/1.3 'Baloo 2',system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+svg{display:block}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+#bg .sun{position:absolute;top:6vh;right:7vw;width:clamp(60px,11vw,120px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 0 14px color-mix(in srgb,var(--sun) 25%,transparent)}
+#bg .cl{position:absolute;background:var(--cloud);border-radius:99px;height:34px}
+#bg .cl::before,#bg .cl::after{content:"";position:absolute;background:inherit;border-radius:50%}
+#bg .cl::before{width:44px;height:44px;left:18%;top:-22px}
+#bg .cl::after{width:60px;height:60px;left:45%;top:-32px}
+#bg svg{position:absolute;bottom:0;left:0;width:100%;height:28vh}
+.scr{position:relative;z-index:1;height:100%;display:none;flex-direction:column;align-items:center;padding:12px max(16px,4vw) 16px}
+.scr.on{display:flex}
+
+/* accueil */
+#home h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:8px 0 0;font-weight:800;text-align:center}
+#home .hero{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+#home .hero .owl{width:clamp(90px,18vw,150px)}
+.bub{position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:10px 18px;font-size:clamp(19px,3.6vw,28px);box-shadow:0 6px 0 #0000001a;max-width:min(520px,70vw)}
+.bub::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid #fff;border-left:0}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,20px);width:100%;max-width:980px}
+.gc{border-radius:28px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 0 #00000026,inset 0 -6px 0 #0000001f;color:#fff;font-size:clamp(20px,3.2vw,28px);transition:transform .15s}
+.gc:hover{transform:translateY(-3px)}.gc:active{transform:translateY(3px)}
+.gc .ic{width:100%;max-width:150px;aspect-ratio:1;background:#ffffffe6;border-radius:20px;display:grid;place-items:center;padding:10px}
+.gc .ic svg{width:100%;height:100%}
+.chip{margin-top:auto;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:99px;padding:6px 16px 6px 8px;font-size:20px;box-shadow:0 5px 0 #0000001a}
+.chip svg{width:32px}
+.note{font-size:15px;font-weight:600;margin:8px 0 0;opacity:.85;text-align:center}
+
+/* jeu */
+.bar{width:100%;max-width:980px;display:flex;align-items:center;gap:10px}
+.rb{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #0000001f;flex:none}
+.rb svg{width:30px}
+.prog{flex:1;display:flex;justify-content:center;gap:clamp(2px,1vw,8px)}
+.prog svg{width:clamp(34px,7vw,48px)}
+.prog .pop{animation:pop .5s}
+.ask{display:flex;align-items:center;gap:14px;margin:10px 0 6px;max-width:980px;width:100%;justify-content:center}
+.ask .owl{width:clamp(70px,12vw,100px);flex:none}
+main{flex:1;width:100%;max-width:980px;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.5vh,24px);padding-bottom:4vh}
+#show{background:#fffffff0;border-radius:28px;padding:clamp(10px,2vw,20px);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1.2vw,12px);box-shadow:0 8px 0 #0000001a}
+#show:empty{display:none}
+.obj{position:relative;width:clamp(50px,9vw,84px);aspect-ratio:1;background:none;padding:0}
+.obj b{position:absolute;right:-4px;top:-6px;background:var(--accent);color:#fff;border-radius:99px;min-width:28px;height:28px;font-size:18px;line-height:28px;text-align:center;box-shadow:0 3px 0 #0002}
+.obj.done svg{opacity:.55}
+#ch{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(10px,2vw,20px)}
+.c{background:#fff;border-radius:28px;aspect-ratio:1;max-height:30vh;width:100%;display:grid;place-items:center;padding:12%;box-shadow:0 8px 0 #00000026;transition:transform .15s}
+.c:hover{transform:translateY(-3px)}
+.c svg{width:100%;height:100%}
+.c .num{font-size:clamp(56px,12vw,110px);line-height:1;font-weight:800}
+.c .let{font-size:clamp(60px,13vw,120px);line-height:1;font-weight:800}
+.c.ok{background:#e4f8e1;box-shadow:0 8px 0 var(--good),0 0 0 6px var(--good);animation:pop .5s}
+.c.no{animation:shake .45s;opacity:.5}
+.hop{animation:hop .6s}
+
+/* fin */
+#end{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:#0d1a3a99;padding:16px}
+#end.on{display:grid}
+#end .box{background:#fff;color:var(--ink);border-radius:32px;padding:24px clamp(18px,4vw,40px);text-align:center;max-width:520px;width:100%;box-shadow:0 10px 0 #0003}
+#end h2{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:4px 0}
+#end .owl{width:120px;margin:0 auto}
+#end .stars{display:flex;justify-content:center;gap:4px;margin:8px 0 16px}
+#end .stars svg{width:44px}
+.big{border-radius:99px;padding:12px 26px;font-size:24px;color:#fff;margin:6px;box-shadow:0 6px 0 #0003;min-height:56px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:6;pointer-events:none;animation:fall linear forwards}
+
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:640px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.gc .ic{max-width:110px}#ch.g4{--n:2!important}.c{max-height:22vh}#home .hero{margin:2px 0 8px}}
+@media(max-height:560px){.gc .ic{max-width:80px}#home h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cl" style="top:14vh;left:8vw;width:120px"></div>
+  <div class="cl" style="top:30vh;left:58vw;width:150px"></div>
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path d="M0 140C180 60 330 70 520 130S900 60 1200 110V300H0Z" fill="var(--far)"/>
+    <path d="M0 220C220 150 420 170 640 215S1000 170 1200 200V300H0Z" fill="var(--near)"/>
+  </svg>
+</div>
+
+<section id="home" class="scr on">
+  <h1>Les jeux de Hibou</h1>
+  <div class="hero">
+    <button class="owl" id="homeOwl" aria-label="Hibou" style="background:none;padding:0"></button>
+    <div class="bub">Coucou ! On joue ensemble ?</div>
+  </div>
+  <div class="games" id="games"></div>
+  <p class="note">Pour les 4 à 6 ans. Monte le son pour entendre Hibou.</p>
+  <div class="chip" style="margin-top:10px"><span id="chipStar"></span><span>Mes étoiles : <span id="total">0</span></span></div>
+</section>
+
+<section id="play" class="scr">
+  <div class="bar">
+    <button class="rb" id="back" aria-label="Retour au menu"><svg viewBox="0 0 32 32"><path d="M5 15 16 5l11 10" fill="none" stroke="#173063" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h6v-7h4v7h6V13" fill="#ff8a1f" stroke="#173063" stroke-width="2.5" stroke-linejoin="round"/></svg></button>
+    <div class="prog" id="prog"></div>
+    <button class="rb" id="again" aria-label="Réécouter la question"><svg viewBox="0 0 32 32"><path d="M5 12h6l7-6v20l-7-6H5z" fill="#ff8a1f" stroke="#173063" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 11q4 5 0 10M25 7q8 9 0 18" fill="none" stroke="#173063" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="ask"><div class="owl" id="gOwl"></div><div class="bub" id="say">…</div></div>
+  <main><div id="show"></div><div id="ch"></div></main>
+</section>
+
+<div id="end" role="dialog" aria-modal="true" aria-labelledby="endT">
+  <div class="box">
+    <div class="owl hop" id="eOwl"></div>
+    <h2 id="endT">Bravo !</h2>
+    <div>Tu as gagné 5 étoiles !</div>
+    <div class="stars" id="eStars"></div>
+    <button class="big" id="replay" style="background:var(--good)">Rejouer</button>
+    <button class="big" id="menu" style="background:var(--accent)">Menu</button>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,k)=>shuffle(a.slice()).slice(0,k);
+const V='<svg viewBox="0 0 100 100">';
+const shadow='<ellipse cx="50" cy="93" rx="26" ry="4.5" fill="#00000022"/>';
+
+const starPts=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return (cx+d*Math.cos(a)).toFixed(1)+','+(cy+d*Math.sin(a)).toFixed(1)}).join(' ');
+const starSvg=(fill,stroke)=>`<svg viewBox="0 0 100 100"><polygon points="${starPts(50,54,44,20)}" fill="${fill}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round"/></svg>`;
+
+const owl=()=>`<svg viewBox="0 0 120 132">
+<ellipse cx="60" cy="126" rx="38" ry="5" fill="#00000026"/>
+<path d="M22 40 18 8l26 18M98 40l4-32-26 18" fill="#7a4a2c"/>
+<ellipse cx="60" cy="74" rx="46" ry="52" fill="#8f5a35"/>
+<path d="M60 22a46 52 0 0 1 46 52 46 52 0 0 1-46 52z" fill="#7a4a2c"/>
+<ellipse cx="60" cy="90" rx="30" ry="33" fill="#f6dcb3"/>
+<path d="M44 84q4 4 8 0M56 94q4 4 8 0M68 84q4 4 8 0M50 104q4 4 8 0M62 104q4 4 8 0" fill="none" stroke="#d9b583" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="16" cy="80" rx="9" ry="24" fill="#6d4126" transform="rotate(12 16 80)"/>
+<ellipse cx="104" cy="80" rx="9" ry="24" fill="#6d4126" transform="rotate(-12 104 80)"/>
+<circle cx="41" cy="52" r="19" fill="#fff"/><circle cx="79" cy="52" r="19" fill="#fff"/>
+<circle cx="44" cy="54" r="9" fill="#173063"/><circle cx="76" cy="54" r="9" fill="#173063"/>
+<circle cx="47" cy="50" r="3" fill="#fff"/><circle cx="79" cy="50" r="3" fill="#fff"/>
+<path d="M53 66h14l-7 11z" fill="#ff8a1f"/>
+<path d="M44 122q4-7 8 0M68 122q4-7 8 0" fill="none" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="34" cy="30" rx="8" ry="4" fill="#ffffff2e" transform="rotate(-30 34 30)"/>
+</svg>`;
+
+const balloon=c=>`${V}<path d="M50 76q-6 10 2 22" fill="none" stroke="#5a6070" stroke-width="2"/><ellipse cx="50" cy="40" rx="29" ry="34" fill="${c}"/><path d="M50 6a29 34 0 0 1 0 68 29 34 0 0 0 0-68z" fill="#00000018"/><path d="M45 74h10l-5 7z" fill="${c}"/><ellipse cx="38" cy="27" rx="6" ry="11" fill="#ffffff8c" transform="rotate(20 38 27)"/></svg>`;
+
+const OBJ={
+ pomme:{pl:'pommes',svg:()=>`${V}${shadow}<path d="M50 32c-10-9-36-8-37 18-1 23 15 41 27 41 5 0 7-2 10-2s5 2 10 2c12 0 28-18 27-41-1-26-27-27-37-18z" fill="#e8372f"/><path d="M50 32c10-9 36-8 37 18 1 23-15 41-27 41-5 0-7-2-10-2z" fill="#c4271f"/><ellipse cx="30" cy="48" rx="6" ry="11" fill="#ffffff73"/><path d="M50 34q1-12 7-19" fill="none" stroke="#6b3f1f" stroke-width="4" stroke-linecap="round"/><path d="M55 22q14-14 26-5-11 12-26 5z" fill="#4caf3a"/></svg>`},
+ etoile:{pl:'étoiles',svg:()=>`${V}${shadow}<polygon points="${starPts(50,50,42,19)}" fill="#ffd21f" stroke="#e8a400" stroke-width="4" stroke-linejoin="round"/><circle cx="42" cy="44" r="3" fill="#173063"/><circle cx="58" cy="44" r="3" fill="#173063"/><path d="M44 54q6 5 12 0" fill="none" stroke="#173063" stroke-width="2.5" stroke-linecap="round"/></svg>`},
+ poisson:{pl:'poissons',svg:()=>`${V}${shadow}<path d="M70 50 93 30v40z" fill="#ff6a00"/><ellipse cx="44" cy="50" rx="32" ry="22" fill="#ff8a1f"/><path d="M14 54q30 22 62-4-14 20-34 20-20 0-28-16z" fill="#ffb35c"/><path d="M38 30q10-14 22-2z" fill="#ff6a00"/><circle cx="28" cy="45" r="6" fill="#fff"/><circle cx="27" cy="45" r="3" fill="#173063"/><path d="M50 40q6 10 0 20" fill="none" stroke="#e86a00" stroke-width="3" stroke-linecap="round"/></svg>`},
+ fleur:{pl:'fleurs',svg:()=>`${V}${shadow}<path d="M50 52v38" stroke="#3f9a35" stroke-width="5" stroke-linecap="round"/><path d="M50 78q-16-14-24-4 10 10 24 4z" fill="#4caf3a"/>${[0,72,144,216,288].map(a=>`<circle cx="${(50+17*Math.cos((a-90)*Math.PI/180)).toFixed(1)}" cy="${(36+17*Math.sin((a-90)*Math.PI/180)).toFixed(1)}" r="13" fill="#ff6fae"/>`).join('')}<circle cx="50" cy="36" r="11" fill="#ffd21f"/><circle cx="46" cy="32" r="3" fill="#fff8"/></svg>`},
+ champignon:{pl:'champignons',svg:()=>`${V}${shadow}<rect x="38" y="50" width="24" height="40" rx="10" fill="#f6e7cc"/><path d="M50 50h12v30q0 10-12 10z" fill="#e3cfa9"/><path d="M12 56Q12 16 50 16t38 40z" fill="#e8372f"/><path d="M50 16q38 0 38 40H50z" fill="#c4271f"/><circle cx="34" cy="34" r="7" fill="#fff"/><circle cx="58" cy="28" r="5" fill="#fff"/><circle cx="70" cy="44" r="6" fill="#fff"/><circle cx="46" cy="48" r="4" fill="#fff"/></svg>`},
+ ballon:{pl:'ballons',svg:()=>balloon('#2f6fe8')}
+};
+
+const COL={rouge:'#e8372f',bleu:'#2f6fe8',jaune:'#ffc61a',vert:'#2fb34a',orange:'#ff8a1f',violet:'#8a4fd8',rose:'#ff6fae',marron:'#8f5a35'};
+
+const shapeSvg=(k,c)=>{const s=`fill="${c}" stroke="#00000030" stroke-width="4" stroke-linejoin="round"`;return V+({
+ rond:`<circle cx="50" cy="50" r="40" ${s}/>`,
+ carre:`<rect x="12" y="12" width="76" height="76" rx="4" ${s}/>`,
+ triangle:`<polygon points="50,8 92,88 8,88" ${s}/>`,
+ etoile:`<polygon points="${starPts(50,54,46,20)}" ${s}/>`,
+ coeur:`<path d="M50 88C14 62 6 44 10 30c4-16 26-22 40-4 14-18 36-12 40 4 4 14-4 32-40 58z" ${s}/>`,
+ losange:`<polygon points="50,6 90,50 50,94 10,50" ${s}/>`,
+ rectangle:`<rect x="6" y="26" width="88" height="48" rx="4" ${s}/>`
+})[k]+'</svg>'};
+const SH={rond:'le rond',carre:'le carré',triangle:'le triangle',etoile:"l'étoile",coeur:'le cœur',losange:'le losange',rectangle:'le rectangle'};
+
+const PRAISE=['Bravo !','Super !','Génial !','Bien joué !','Excellent !','Tu es fort !','Youpi !'];
+
+const GAMES={
+ compter:{name:'Compter',bg:'#ff8a1f',icon:()=>`<svg viewBox="0 0 100 100"><g transform="translate(0 20) scale(.5)">${OBJ.pomme.svg().replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(50 20) scale(.5)">${OBJ.pomme.svg().replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><text x="50" y="98" text-anchor="middle" font-size="34" font-weight="800" fill="#173063" font-family="Baloo 2,system-ui">1 2 3</text></svg>`,
+  make(){const k=pick(Object.keys(OBJ),1)[0],n=1+rnd(10);
+   const near=[n-2,n-1,n+1,n+2,n+3].filter(v=>v>=1&&v<=10);const o=shuffle([n,...pick(near,2)]);
+   return{say:`Combien de ${OBJ[k].pl} ?`,show:Array.from({length:n},()=>`<button class="obj" aria-label="${k}">${OBJ[k].svg()}</button>`).join(''),
+    ch:o.map(v=>({h:`<b class="num" style="color:${Object.values(COL)[v%7]}">${v}</b>`,ok:v===n,no:`Non, ce n'est pas ${v}. Touche les ${OBJ[k].pl} pour les compter !`})),win:`Oui, il y a ${n} ${n>1?OBJ[k].pl:OBJ[k].pl.slice(0,-1)} !`}}},
+ couleurs:{name:'Couleurs',bg:'#e8372f',icon:()=>`<svg viewBox="0 0 100 100"><g transform="translate(-4 8) scale(.55)">${balloon(COL.rouge).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(24 0) scale(.55)">${balloon(COL.jaune).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(52 8) scale(.55)">${balloon(COL.bleu).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></svg>`,
+  make(){const c=pick(Object.keys(COL),4),t=c[0];
+   return{say:`Touche le ballon ${t}`,ch:shuffle(c).map(x=>({h:balloon(COL[x]),ok:x===t,no:`Ça, c'est le ballon ${x}. Cherche le ${t} !`})),win:`Oui, c'est le ballon ${t} !`}}},
+ formes:{name:'Formes',bg:'#2f6fe8',icon:()=>`<svg viewBox="0 0 100 100"><g transform="translate(4 6) scale(.42)">${shapeSvg('rond',COL.jaune).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(54 6) scale(.42)">${shapeSvg('carre',COL.rouge).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(29 52) scale(.42)">${shapeSvg('triangle',COL.vert).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></svg>`,
+  make(){const s=pick(Object.keys(SH),4),t=s[0],cs=pick(Object.values(COL),4);
+   return{say:`Trouve ${SH[t]}`,ch:shuffle(s).map((x,i)=>({h:shapeSvg(x,cs[i]),ok:x===t,no:`Ça, c'est ${SH[x]}. Cherche ${SH[t]} !`})),win:`Oui, c'est ${SH[t]} !`}}},
+ lettres:{name:'Lettres',bg:'#8a4fd8',icon:()=>`<svg viewBox="0 0 100 100" font-family="Baloo 2,system-ui" font-weight="800" font-size="46"><text x="8" y="52" fill="#e8372f">A</text><text x="52" y="52" fill="#2f6fe8">B</text><text x="30" y="94" fill="#2fb34a">C</text></svg>`,
+  make(){const l=pick([...'ABCDEFGHIJKLMNOPRSTUVZ'],4),t=l[0],cs=pick(Object.values(COL).slice(0,7),4);
+   return{say:`Touche la lettre ${t}`,ch:shuffle(l).map((x,i)=>({h:`<b class="let" style="color:${cs[i]}">${x}</b>`,ok:x===t,no:`Ça, c'est la lettre ${x}. Cherche la lettre ${t} !`})),win:`Oui, c'est la lettre ${t} !`}}}
+};
+
+/* voix et sons */
+let voice=null;
+const loadV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==='fr-FR')||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u)}catch(e){}};
+let ac=null;
+const tone=(notes,type)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;for(const[f,d]of notes){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05);t+=d*.75}}catch(e){}};
+const yay=()=>tone([[523,.14],[659,.14],[784,.14],[1047,.3]]);
+const oops=()=>tone([[300,.18],[220,.3]],'triangle');
+const tick=n=>tone([[440+n*40,.12]]);
+
+/* état */
+let state={total:0},game=null,q=0,cur=null,lock=false,counted=0;
+const save=()=>{try{localStorage.setItem('hibou-etoiles',String(state.total))}catch(e){}};
+const bounce=el=>{el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')};
+
+const show=id=>{for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id)};
+const renderProg=popI=>{$('#prog').innerHTML=Array.from({length:5},(_,i)=>i<q?starSvg('#ffd21f','#e8a400'):starSvg('#ffffff80','#ffffffcc')).join('');if(popI!=null)$('#prog').children[popI].classList.add('pop')};
+
+function home(){show('home');$('#end').classList.remove('on');$('#total').textContent=state.total;try{speechSynthesis.cancel()}catch(e){}}
+function start(k){game=k;q=0;show('play');renderProg();next()}
+function next(){
+ lock=false;counted=0;cur=GAMES[game].make();
+ $('#say').textContent=cur.say;
+ $('#show').innerHTML=cur.show||'';
+ const ch=$('#ch');ch.style.setProperty('--n',cur.ch.length);ch.className=cur.ch.length===4?'g4':'';
+ ch.innerHTML=cur.ch.map((c,i)=>`<button class="c" data-i="${i}">${c.h}</button>`).join('');
+ speak(cur.say);
+}
+function choose(b){
+ if(lock)return;const c=cur.ch[+b.dataset.i];
+ if(c.ok){
+  lock=true;b.classList.add('ok');yay();q++;state.total++;save();renderProg(q-1);
+  const p=PRAISE[rnd(PRAISE.length)];$('#say').textContent=p+' '+cur.win;speak(p+' '+cur.win);bounce($('#gOwl'));
+  setTimeout(q<5?next:finish,2300);
+ }else{
+  b.classList.remove('no');void b.offsetWidth;b.classList.add('no');oops();
+  $('#say').textContent='Essaie encore !';speak(c.no);
+ }
+}
+function finish(){
+ $('#eStars').innerHTML=Array.from({length:5},()=>starSvg('#ffd21f','#e8a400')).join('');
+ $('#end').classList.add('on');bounce($('#eOwl'));
+ tone([[523,.15],[659,.15],[784,.15],[659,.15],[784,.15],[1047,.45]]);
+ speak('Bravo ! Tu as gagné cinq étoiles !');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const cols=Object.values(COL);
+  for(let i=0;i<60;i++){const d=document.createElement('div');d.className='cf';d.style.left=rnd(100)+'vw';d.style.background=cols[i%cols.length];d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=Math.random()+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+ }
+}
+
+/* rendu de l'accueil */
+for(const id of ['homeOwl','gOwl','eOwl'])$('#'+id).innerHTML=owl();
+$('#chipStar').innerHTML=starSvg('#ffd21f','#e8a400');
+$('#games').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="gc" data-g="${k}" style="background:${g.bg}"><span class="ic">${g.icon()}</span>${g.name}</button>`).join('');
+
+/* événements */
+$('#games').addEventListener('click',e=>{const b=e.target.closest('.gc');if(b)start(b.dataset.g)});
+$('#ch').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)choose(b)});
+$('#show').addEventListener('click',e=>{const b=e.target.closest('.obj');if(!b||b.classList.contains('done'))return;counted++;b.classList.add('done');b.insertAdjacentHTML('beforeend',`<b>${counted}</b>`);tick(counted);speak(String(counted))});
+$('#back').addEventListener('click',home);
+$('#again').addEventListener('click',()=>speak(cur?cur.say:''));
+$('#replay').addEventListener('click',()=>{$('#end').classList.remove('on');start(game)});
+$('#menu').addEventListener('click',home);
+$('#homeOwl').addEventListener('click',()=>{bounce($('#homeOwl'));speak('Coucou ! Je suis Hibou. Choisis un jeu !')});
+
+const boot=d=>{let t=d&&d.total;if(t==null){try{t=+localStorage.getItem('hibou-etoiles')||0}catch(e){t=0}}state.total=t||0;home()};
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
