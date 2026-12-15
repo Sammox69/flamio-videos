@@ -1,0 +1,105 @@
+{
+ "music": 0,
+ "length": 0.92,
+ "scenes": [
+  {
+   "type": "hero",
+   "eyebrow": "Snacks · Kebabs · Fast-foods",
+   "title": "Transformez\nchaque client\nen *habitué*.",
+   "say": "Gérants de snack, de kébab ou de fast-food. Et si chaque client devenait un habitué ?",
+   "cap": "Et si chaque client devenait un habitué ?",
+   "hl": ["habitué"]
+  },
+  {
+   "type": "problem",
+   "kick": "Le vrai problème",
+   "title": "Vos clients viennent\n*une fois.*\nPuis vous les oubliez.",
+   "items": [
+    ["😶", "Vous ne savez pas qui revient"],
+    ["📉", "Rien pour remplir les jours creux"],
+    ["💸", "De la pub pour des clients déjà venus"]
+   ],
+   "say": "Le vrai problème : vos clients viennent une fois, puis partent à la concurrence. Sans moyen de les recontacter, vous ne le voyez même pas.",
+   "cap": "Ils viennent une fois, puis partent à la concurrence. Et vous ne le voyez même pas.",
+   "hl": ["une", "fois,", "concurrence."]
+  },
+  {
+   "type": "brand",
+   "eyebrow": "Flamio · la fidélité nouvelle génération",
+   "line": "Un seul outil.\n*Cinq façons* de remplir\nvotre snack.",
+   "marquee": ["Points de fidélité", "Avis Google", "Vidéos TikTok", "Parrainage", "Relances SMS", "Défis"],
+   "say": "Voici Flamio. Un seul outil, cinq façons de remplir votre snack.",
+   "cap": "Voici Flamio. Un seul outil, cinq façons de remplir votre snack.",
+   "hl": ["flamio.", "cinq"]
+  },
+  {
+   "type": "loyalty",
+   "kick": "Points & récompenses",
+   "title": "Un QR code.\nUn scan.\n*Des points.*",
+   "brand": "VOTRE SNACK",
+   "p0": 6, "p1": 9, "goal": 10,
+   "rewards": [["🍟", "Frites offertes", 5], ["🥤", "Boisson offerte", 8], ["🍔", "Menu offert", 10]],
+   "say": "Un Q R code à la caisse, un scan, des points. Vos clients cumulent, et débloquent les récompenses que vous choisissez.",
+   "cap": "Un QR code, un scan, des points. Vos clients débloquent les récompenses que vous choisissez.",
+   "hl": ["qr", "points.", "récompenses"]
+  },
+  {
+   "type": "tiktok",
+   "kick": "La nouveauté Flamio",
+   "title": "Vos clients font\nvotre pub sur *TikTok*",
+   "say": "La nouveauté : vos clients publient une vidéo TikTok dans votre resto, et gagnent des points. Du contenu authentique, sans un centime de pub.",
+   "cap": "Vos clients publient une vidéo TikTok dans votre resto et gagnent des points. Zéro centime de pub.",
+   "hl": ["tiktok", "points.", "zéro"]
+  },
+  {
+   "type": "features",
+   "kick": "Tout-en-un",
+   "title": "Et Flamio\nfait le reste,\n*tout seul*.",
+   "items": [
+    ["⭐", "Avis Google boostés", "Demandés au bon moment"],
+    ["🤝", "Parrainage", "Vos habitués ramènent leurs amis"],
+    ["📲", "Relances automatiques", "Les clients inactifs reviennent"],
+    ["🎯", "Défis de fréquence", "« Viens 3 fois, gagne un menu »"]
+   ],
+   "say": "Flamio demande aussi les avis Google au bon moment, récompense le parrainage, relance vos clients inactifs, et lance des défis pour créer l'habitude.",
+   "cap": "Avis Google, parrainage, relances automatiques et défis : Flamio s'en charge.",
+   "hl": ["google,", "parrainage,", "relances", "défis"]
+  },
+  {
+   "type": "steps",
+   "kick": "Simple comme un scan",
+   "title": "Comment\nça marche",
+   "items": [
+    ["Vous affichez le QR", "à votre caisse"],
+    ["Le client scanne", "aucune appli à télécharger"],
+    ["Il gagne des points", "et revient pour ses cadeaux"],
+    ["Flamio le fidélise", "en pilote automatique"]
+   ],
+   "say": "Pas de borne, pas d'appli à télécharger. Vous affichez le Q R code, le client scanne, gagne des points, et revient. Flamio fait le reste, en pilote automatique.",
+   "cap": "Pas d'appli à télécharger. Il scanne, gagne des points et revient.",
+   "hl": ["appli", "scanne,", "revient."]
+  },
+  {
+   "type": "price",
+   "kick": "Tarifs",
+   "title": "Un seul prix.\nLe premier mois *offert*.",
+   "price": "30€",
+   "per": "/mois",
+   "tag": "⭐ TOUT COMPRIS",
+   "checks": ["1 mois d'essai gratuit", "Toutes les fonctions", "Sans engagement", "Paramétré en 10 minutes"],
+   "say": "Un seul prix : trente euros par mois, toutes les fonctions. Le premier mois est offert, sans engagement, et tout se paramètre en dix minutes.",
+   "cap": "30 € par mois, toutes les fonctions. Le premier mois est offert, sans engagement.",
+   "hl": ["30", "offert,"]
+  },
+  {
+   "type": "cta",
+   "title": "Prêt à remplir\nvotre *snack* ?",
+   "button": "Créer mon compte gratuitement",
+   "url": "flamioapp.fr",
+   "note": "1 mois offert · Sans engagement",
+   "say": "Prêt à remplir votre snack ? Essayez Flamio gratuitement pendant un mois, sur flamio app point f r.",
+   "cap": "1 mois d'essai offert sur flamioapp.fr",
+   "hl": ["offert", "flamioapp.fr"]
+  }
+ ]
+}
