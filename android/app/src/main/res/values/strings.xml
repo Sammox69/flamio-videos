@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">Pas de connexion</string>
+    <string name="offline_message">Flamio a besoin d\'internet. Vérifiez le Wi-Fi ou les données mobiles, puis réessayez.</string>
+    <string name="retry">Réessayer</string>
+</resources>

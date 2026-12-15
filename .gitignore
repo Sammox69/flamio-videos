@@ -3,3 +3,4 @@ engine/work/
 engine/sfx/
 *.pyc
 engine/setup.log
+apk/

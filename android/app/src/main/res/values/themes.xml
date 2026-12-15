@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="FlamioTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/flamio_orange</item>
+        <item name="android:colorAccent">@color/flamio_orange</item>
+        <item name="android:statusBarColor">@color/brand_bar</item>
+        <item name="android:navigationBarColor">@color/flamio_bg</item>
+        <item name="android:windowBackground">@color/flamio_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Flamio</string>
+    <color name="brand_bar">#FF5A1F</color>
+    <color name="flame_core">#FF5A1F</color>
+</resources>

@@ -1,0 +1,61 @@
+plugins { id 'com.android.application' }
+
+// Adresses ouvertes par chaque application : à modifier ici si besoin.
+def CLIENT_URL = "https://flamioapp.fr/"
+def RESTAURANT_URL = "https://flamioapp.fr/"
+
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) { ks.load(new FileInputStream(ksFile)) }
+
+android {
+    namespace 'fr.flamioapp.app'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "ALLOWED_HOST", "\"flamioapp.fr\""
+    }
+
+    buildFeatures { buildConfig true }
+
+    flavorDimensions = ["side"]
+    productFlavors {
+        client {
+            dimension "side"
+            applicationId "fr.flamioapp.client"
+            buildConfigField "String", "START_URL", "\"${CLIENT_URL}\""
+        }
+        restaurant {
+            dimension "side"
+            applicationId "fr.flamioapp.restaurant"
+            buildConfigField "String", "START_URL", "\"${RESTAURANT_URL}\""
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksFile.exists()) { signingConfig signingConfigs.release }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
