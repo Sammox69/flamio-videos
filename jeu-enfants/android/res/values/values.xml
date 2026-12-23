@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom">Joue avec Filou</string>
+    <color name="ciel">#5CC3E8</color>
+    <style name="Jeu" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ciel</item>
+        <item name="android:statusBarColor">@color/ciel</item>
+        <item name="android:navigationBarColor">#5FB54A</item>
+    </style>
+</resources>

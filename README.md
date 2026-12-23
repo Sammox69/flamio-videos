@@ -13,3 +13,7 @@ Marges de sécurité : rien d'important dans les 220 px du haut, les 450 px du b
 ## Jeu pour enfants
 
 `jeu-enfants/index.html` : jeu éducatif parlant (3 à 5 ans), indépendant du moteur vidéo. Une seule page à ouvrir dans un navigateur ; la voix est celle de l'appareil (synthèse vocale française).
+
+### Appli Android
+
+`jeu-enfants/android/` : version APK (sans internet ni permission, voix native d'Android). `construire.sh` la fabrique à partir de `index.html`. L'APK et la clé de signature `.p12` ne sont pas versionnés : garder la clé, elle est indispensable pour publier une mise à jour.
