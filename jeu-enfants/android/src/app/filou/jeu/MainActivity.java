@@ -7,7 +7,9 @@ import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
 import android.view.WindowManager;
+import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -38,7 +40,13 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            /** Android peut arrêter le moteur d'affichage (mémoire) : on relance le jeu au lieu de planter. */
+            @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                if (v == web) { fermerPage(); if (!isFinishing()) recreate(); }
+                return true;
+            }
+        });
         web.addJavascriptInterface(new Pont(), "Natif");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
@@ -101,14 +109,21 @@ public class MainActivity extends Activity {
 
     /** Retour : jeu, puis menu, puis accueil, puis sortie. */
     @Override public void onBackPressed() {
+        if (web == null) { finish(); return; }
         web.evaluateJavascript("(()=>{if(document.getElementById('play').hidden)return 0;document.getElementById('home').click();return 1})()",
             r -> { if (!"1".equals(r)) finish(); });
     }
-    @Override protected void onPause() { super.onPause(); attente = null; if (tts != null && pret) tts.stop(); web.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    @Override protected void onPause() { super.onPause(); attente = null; if (tts != null && pret) tts.stop(); if (web != null) web.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onDestroy() {
         if (tts != null) { tts.shutdown(); tts = null; }
-        web.destroy(); web = null;
+        fermerPage();
         super.onDestroy();
+    }
+    private void fermerPage() {
+        if (web == null) return;
+        WebView w = web; web = null;
+        if (w.getParent() != null) ((ViewGroup) w.getParent()).removeView(w);
+        w.destroy();
     }
 }
