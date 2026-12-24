@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Grand Large</title>
+<meta name="claude:search" content="Grand Large, jeu de plateau en français sur la liberté financière, de 1 à 6 joueurs, en solo, à plusieurs sur le même écran ou avec des bots. On navigue dans un lagon, on achète des biens et des activités, puis on prend le large quand les revenus passifs couvrent les charges. Carte marine illustrée, bateaux colorés. Autres noms : jeu d'investissement, jeu d'éducation financière, jeu de société d'argent.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--nuit:#083d56;--mer:#0f7f96;--lagon:#35c3b8;--sable:#ffe9b8;--corail:#f0553a;--blanc:#fff;--encre:#0a2f42;--doux:#e6f5f4;--gris:#456474}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--nuit);color:var(--encre);font:500 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,.gros{font-family:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;font-weight:800;background:var(--doux)}
+button:disabled{opacity:.45;cursor:default}
+button.fort{background:var(--corail);color:#fff;box-shadow:0 4px 0 #a93220}
+button.fort:active{transform:translateY(3px);box-shadow:0 1px 0 #a93220}
+:focus-visible{outline:3px solid #0a2f42;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,31vw,400px)}
+#mer{position:relative;overflow:hidden;background:var(--mer)}
+#carte{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#panneau{background:var(--blanc);overflow-y:auto;padding:14px 16px 24px}
+#hud{position:absolute;inset:10px 10px auto;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+#hud>*{pointer-events:auto}
+#meteo{background:var(--nuit);color:#fff;border-radius:14px;padding:7px 13px;font-size:14px;line-height:1.25;max-width:270px}
+#meteo b{display:block;font-size:15px}
+#outils{display:flex;gap:6px}
+#outils button{background:var(--nuit);color:#fff;padding:8px 12px;font-size:14px}
+#bas{position:absolute;inset:auto 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#bas>*{pointer-events:auto}
+#dit{background:var(--nuit);color:#fff;border-radius:14px;padding:8px 14px;max-width:min(560px,100%);text-align:center;font-size:15px}
+#dit:empty{display:none}
+#actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+#actions button{font-size:17px;min-height:50px;padding-inline:20px}
+#de{width:52px;height:52px;background:#fff;border-radius:13px;box-shadow:0 4px 0 #b5cfd3}
+#de.roule{animation:r .45s linear}
+@keyframes r{to{transform:rotate(360deg) scale(1.08)}}
+#titre{position:absolute;left:clamp(16px,4vw,56px);top:clamp(14px,5vh,56px);color:#fff;max-width:480px;display:none}
+#titre h1{font-size:clamp(40px,6.6vw,92px);text-shadow:0 5px 0 var(--nuit)}
+#titre p{font-size:clamp(15px,1.6vw,20px);font-weight:700;margin-top:10px;max-width:24em;background:var(--nuit);padding:8px 14px;border-radius:14px}
+.accueil #titre{display:block}.accueil #hud,.accueil #bas,.accueil .escales{display:none}
+.bateau{transition:transform .2s linear}
+.escale{cursor:pointer}
+.onglets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.onglets button{display:flex;align-items:center;gap:6px;padding:6px 10px;font-size:14px;border:2px solid transparent;max-width:100%}
+.onglets button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:88px}
+.onglets [aria-pressed=true]{border-color:var(--encre);background:#fff}
+.onglets .hors{text-decoration:line-through;opacity:.55}
+.pion{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px #0a2f4255}
+.solde{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}
+.solde .gros{font-size:34px}
+.petit{font-size:14px;color:var(--gris)}
+.jauge{background:var(--doux);border-radius:14px;padding:10px 12px;margin:12px 0}
+.barre{height:16px;border-radius:9px;background:#fff;overflow:hidden;margin:6px 0}
+.barre i{display:block;height:100%;background:var(--corail);border-radius:9px}
+.moral{display:flex;gap:4px;align-items:center;font-size:14px;margin-top:6px}
+.moral i{width:18px;height:9px;border-radius:5px;background:#fff}.moral i.on{background:#0f7f96}
+h3{font-size:19px;margin:18px 0 6px}
+.l{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #d9e8ea;align-items:center;font-size:15px}
+.l b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.l small{display:block;color:var(--gris);font-size:13px}
+.l button{padding:4px 10px;font-size:14px;flex:none}
+.tot{font-weight:800;border:0}
+.rang{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.rang button{flex:1 1 120px;font-size:14px}
+#journal{font-size:14px;margin:0;padding:0;list-style:none}#journal li{padding:4px 0;border-bottom:1px solid #d9e8ea}
+.place{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:9px 0;border-bottom:1px solid #d9e8ea}
+.place svg{width:32px;height:36px}
+.place input,.place select,.opt select{width:100%;min-height:44px;border:2px solid #bcd6da;border-radius:11px;background:#fff;padding:6px 9px;font-size:16px}
+.place .plus{grid-column:2/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.place .plus select{font-size:14px}
+.opt{display:block;margin:12px 0;font-weight:800}
+.lancer{width:100%;font-size:20px;min-height:54px;margin-top:8px}
+#voile{position:absolute;inset:0;background:#083d5699;display:none;place-items:center;padding:12px;z-index:5;overflow:auto}
+#voile.on{display:grid}
+#boite{background:#fff;border-radius:22px;padding:18px;width:min(640px,100%);max-height:100%;overflow:auto;box-shadow:0 8px 0 #06293b}
+#boite header{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+#boite header svg{width:56px;height:56px;flex:none}
+#boite h2{font-size:27px}
+.fonds{font-size:14px;font-weight:700;background:var(--doux);border-radius:10px;padding:6px 11px;margin:10px 0}
+.choix{display:grid;gap:8px;margin-top:12px}
+.choix button{text-align:left;padding:10px 14px}.choix small{display:block;font-weight:500;font-size:14px}
+.offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:10px}
+.offre{background:var(--sable);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.offre h3{margin:0;font-size:18px}.offre p{font-size:14px;flex:1}
+.offre dl{display:grid;grid-template-columns:1fr auto;gap:1px 8px;margin:0;font-size:14px}.offre dd{margin:0;font-weight:800;text-align:right}
+.offre button{font-size:14px;margin-top:4px}.offre button small{display:block;font-weight:500}.choix button.fort{text-align:center}
+.regles{display:grid;gap:9px}.regles h3{margin:8px 0 0}
+.leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.leg div{display:flex;gap:9px;font-size:14px;align-items:center}.leg svg{width:36px;height:36px;flex:none}
+@media(max-width:760px) and (orientation:portrait),(max-width:560px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,57fr) minmax(0,43fr)}
+ .accueil #app{grid-template-rows:minmax(0,28fr) minmax(0,72fr)}
+ #voile{position:fixed;place-items:end center}
+ #hud{gap:5px}#meteo{font-size:13px;flex:1;padding:5px 10px}#meteo b{font-size:14px}#outils{gap:4px;flex:none}#outils button{padding:6px 8px;font-size:13px}#titre p{display:none}
+}
+.cote #hud{left:auto;width:158px;flex-direction:column;gap:6px}.cote #meteo{width:100%}.cote #outils{flex-wrap:wrap;width:100%}.cote #outils button{flex:1 1 70px;padding:6px 4px}
+.cote #bas{left:auto;width:158px}.cote #actions button{padding-inline:12px}
+@media(max-height:480px){#actions button{min-height:44px;font-size:15px}#de{width:44px;height:44px}#dit{font-size:13px;padding:5px 11px}#boite{padding:13px}#meteo span{display:none}}
+@media(prefers-reduced-motion:reduce){.bateau{transition:none}#de.roule{animation:none}}
+</style></head><body class="accueil">
+<div id="app">
+ <main id="mer">
+  <svg id="carte" role="img" aria-label="Carte du jeu : le lagon à gauche, le grand large à droite"></svg>
+  <div id="titre"><h1>Grand Large</h1><p>Quitte le lagon du salariat. Bâtis tes revenus passifs, puis mets le cap sur ton rêve.</p></div>
+  <div id="hud"><div id="meteo"></div><div id="outils"><button id="b-regles">Règles</button><button id="b-son"></button><button id="b-vite"></button><button id="b-menu">Menu</button></div></div>
+  <div id="bas"><div id="dit" aria-live="polite"></div><div id="actions"></div></div>
+  <div id="voile"><div id="boite" role="dialog" aria-modal="true" aria-labelledby="bt" tabindex="-1"></div></div>
+ </main>
+ <aside id="panneau"></aside>
+</div>
+<script id="moteur">
+/* Moteur du jeu : aucune dépendance à la page, l'état S est du JSON pur. */
+const E=(()=>{
+const R=Math.random,pick=a=>a[Math.floor(R()*a.length)],arr=(x,p=10)=>Math.round(x/p)*p;
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+// dettes : [nom, capital restant, mensualité]
+const METIERS=[
+ {n:'Libraire',sal:1800,imp:70,cou:560,ep:2400,d:[['Prêt logement',42000,390],['Crédit auto',2600,90]]},
+ {n:'Fleuriste',sal:1850,imp:75,cou:590,ep:2200,d:[['Prêt logement',44000,400],['Crédit conso',1500,70]]},
+ {n:'Guide de musée',sal:1950,imp:85,cou:600,ep:2100,d:[['Prêt logement',46000,420],['Prêt étudiant',4000,80]]},
+ {n:'Paysagiste',sal:2100,imp:100,cou:640,ep:2000,d:[['Prêt logement',50000,450],['Crédit utilitaire',4800,130]]},
+ {n:'Secouriste',sal:2250,imp:120,cou:680,ep:1900,d:[['Prêt logement',54000,480],['Crédit auto',4200,120]]},
+ {n:'Prof de maths',sal:2550,imp:170,cou:760,ep:1800,d:[['Prêt logement',62000,540],['Prêt étudiant',6000,95],['Crédit auto',4000,115]]},
+ {n:'Kiné',sal:3050,imp:290,cou:880,ep:1700,d:[['Prêt logement',76000,640],['Prêt étudiant',12000,170],['Crédit auto',6000,150]]},
+ {n:'Comptable',sal:3200,imp:330,cou:930,ep:1700,d:[['Prêt logement',80000,680],['Crédit auto',7500,180],['Crédit conso',2500,100]]},
+ {n:'Architecte',sal:3950,imp:520,cou:1130,ep:1600,d:[['Prêt logement',105000,860],['Prêt étudiant',15000,190],['Crédit auto',11000,240]]},
+ {n:'Vétérinaire',sal:4600,imp:690,cou:1300,ep:1600,d:[['Prêt logement',128000,1020],['Prêt étudiant',24000,280],['Crédit auto',14000,290]]}];
+const REVES=[
+ {n:'Un tour du monde à la voile',p:150000},{n:'Une école de musique gratuite',p:170000},{n:'Un refuge pour animaux',p:160000},
+ {n:'Restaurer un phare breton',p:190000},{n:'Un an d’expédition polaire',p:200000},{n:'Un vignoble en biodynamie',p:220000},
+ {n:'Un festival de cinéma en plein air',p:180000},{n:'Une forêt replantée de 100 hectares',p:210000}];
+const OFFRES=[ // nom, description, famille, prix, apport, revenu mensuel
+ ['Place de parking','Près de la gare, louée à l’année.','immo',9000,1500,60],
+ ['Box de stockage','Six mètres carrés, porte neuve, demande constante.','immo',7000,1200,50],
+ ['Garage en centre ancien','Un artisan veut le louer tout de suite.','immo',14000,2200,85],
+ ['Studio étudiant','Quatrième sans ascenseur, à deux pas de la fac.','immo',52000,4500,170],
+ ['Deux-pièces à rafraîchir','Le papier peint date, le quartier monte.','immo',74000,6500,240],
+ ['Mobil-home au camping','Complet en juillet, calme en novembre.','saison',16000,3000,125],
+ ['Cabane dans les pins','Les citadins adorent, les écureuils aussi.','saison',24000,4000,165],
+ ['Péniche en location','Nuits insolites sur le canal.','saison',68000,8000,330],
+ ['Distributeur de boissons','Installé dans une salle d’escalade.','activite',1900,1900,75],
+ ['Laverie en libre-service','Trois machines, une clientèle fidèle.','activite',9500,9500,390],
+ ['Vélos à louer','Douze vélos devant l’office de tourisme.','activite',3800,3800,150],
+ ['Ruches et miel','Vingt ruches confiées à une apicultrice.','activite',2600,2600,100],
+ ['Camion à crêpes','Vendu avec la recette et son équipe.','activite',12000,12000,500],
+ ['Photomaton rétro','Loué pour les mariages.','activite',3200,3200,130],
+ ['Cours en ligne','Une formation déjà enregistrée, à relancer.','numerique',1400,1400,60],
+ ['Appli de recettes','Quelques milliers d’abonnés gourmands.','numerique',5200,5200,215],
+ ['Banque de photos','Des clichés de mer vendus à l’unité.','numerique',1000,1000,40],
+ ['Jeu mobile de poche','Petit jeu, petites publicités, vraie rente.','numerique',7400,7400,305],
+ ['Petit immeuble de rapport','Quatre logements, un toit refait.','immo',210000,21000,860],
+ ['Local commercial','La boulangerie signe pour neuf ans.','immo',130000,14000,590],
+ ['Résidence étudiante','Huit chambres et une grande cuisine.','immo',290000,29000,1230],
+ ['Gîte de caractère','Vieilles pierres et cheminée, cinq chambres.','saison',165000,17000,740],
+ ['Village de tentes safari','Dix tentes au bord d’un lac.','saison',90000,24000,1020],
+ ['Ferme solaire','Contrat d’achat garanti sur vingt ans.','activite',26000,26000,1080],
+ ['Salle de coworking','Trente bureaux, café à volonté.','activite',18000,18000,760],
+ ['Logiciel de réservation','Utilisé par une centaine d’hôtels.','numerique',22000,22000,930]];
+const TENTATIONS=[ // texte, coût, charge mensuelle
+ ['Le dernier téléphone','L’ancien marche encore très bien.',890],['Un canapé en velours','Il jure avec les rideaux, mais quel canapé.',1150],
+ ['Week-end thermal','Peignoir compris.',420],['Machine à café de barista','Avec option mousse artistique.',560],
+ ['Trottinette de compétition','Pour aller chercher le pain plus vite.',740],['Bouquet de chaînes','Six cents chaînes, deux regardées.',60,35],
+ ['Abonnement à la salle de sport','Valable un an, utilisé en janvier.',90,40],['Un kayak d’appartement','Il servira forcément un jour.',380],
+ ['Dîner étoilé','Onze plats, neuf bouchées.',310],['Voiture de sport en leasing','Le voisin a la même en rouge.',900,180],
+ ['Robot cuiseur bavard','Il commente ta façon d’éplucher.',690],['Concert au premier rang','Les acouphènes sont offerts.',240],
+ ['Paddle gonflable','La pompe est vendue séparément.',290],['Montre connectée','Elle te dira de te lever.',350]];
+const AVARIES=[
+ ['La chaudière rend l’âme','En plein mois de janvier, évidemment.',1300],['Dent cassée sur un noyau','La cerise était pourtant dénoyautée.',620],
+ ['Embrayage fichu','Le garagiste a soupiré longuement.',950],['Dégât des eaux','Le voisin du dessus prenait un bain.',800],
+ ['Régularisation d’impôts','Une case mal cochée il y a deux ans.',700],['Vol de vélo','Il ne reste que l’antivol.',450],
+ ['Usine à l’arrêt','Un mois de chômage partiel.',0,1],['Entorse au genou','Tu passes un tour au repos.',150,1]];
+const METEO={
+ calme:{n:'Temps calme',d:'Prix et crédit habituels.',vente:1,achat:1,taux:.07,b:.005},
+ embellie:{n:'Embellie',d:'Ventes +20 %, apports +10 %.',vente:1.2,achat:1.1,taux:.07,b:.06},
+ grain:{n:'Grain',d:'Ventes −15 %, apports −25 %.',vente:.85,achat:.75,taux:.07,b:-.07},
+ brume:{n:'Brume',d:'Crédit cher : 11 % par mois.',vente:1,achat:.95,taux:.11,b:-.01}};
+const VENTS=[
+ ['Vague de touristes','Les locations saisonnières rapportent 15 % de plus.',{f:'saison',k:1.15}],
+ ['Clics en folie','Les activités en ligne rapportent 15 % de plus.',{f:'numerique',k:1.15}],
+ ['Loyers réindexés','L’immobilier locatif rapporte 10 % de plus.',{f:'immo',k:1.1}],
+ ['Commerce en fête','Les activités locales rapportent 12 % de plus.',{f:'activite',k:1.12}],
+ ['Nouvelle taxe de séjour','Les locations saisonnières rapportent 10 % de moins.',{f:'saison',k:.9}],
+ ['Ciel dégagé','L’économie repart : place à l’embellie.',{m:'embellie'}],
+ ['Baromètre en chute','Les prix plongent : voici le grain.',{m:'grain'}],
+ ['Banques frileuses','Le crédit devient cher : la brume tombe.',{m:'brume'}],
+ ['Accalmie','Les marchés retrouvent leur calme.',{m:'calme'}],
+ ['Prime de fin d’année','Tous les salariés du lagon touchent 500 €.',{c:500}],
+ ['Facture d’énergie','Tous les joueurs du lagon paient 250 €.',{c:-250}],
+ ['Emballement en Bourse','Tous les titres gagnent 25 %.',{b:1.25}],
+ ['Panique en Bourse','Tous les titres perdent 25 %.',{b:.75}]];
+const TITRES=[{n:'Fonds Boussole',p:40,min:22,max:70,vol:.05,div:.6},{n:'Chantiers Morvan',p:25,min:8,max:60,vol:.14,div:.25},{n:'Algues & Énergie',p:12,min:2,max:60,vol:.32,div:0}];
+const ILES=[{n:'Île aux Éoliennes',p:70000,r:900},{n:'Port de plaisance',p:95000,r:1250},{n:'Hôtel du Corail',p:120000,r:1650},{n:'Ferme océane',p:60000,r:750},{n:'Studio d’animation',p:85000,r:1100}];
+const LAGON=['phare','quai','tentation','quai','vent','criee','quai','vie','tentation','quai','phare','escale','quai','avarie','criee','quai','tentation','vent','quai','escale'];
+const LARGE=['rente','ile','etoile','ile','tempete','rente','ile','cap','portant','ile','rente','tempete','ile','etoile'];
+const NOMS={
+ phare:['Phare','Tu touches ta paie : revenus moins charges. Le simple passage suffit.'],quai:['Quai des affaires','Trois offres communes à tous. Tu peux en acheter une.'],
+ tentation:['Tentation','Craquer coûte de l’argent, résister coûte du moral.'],vent:['Coup de vent','Un événement économique touche tout le monde.'],
+ criee:['Criée','Vends tes biens au meilleur prix et achète des titres.'],vie:['Choix de vie','Famille, compagnon à poils ou statu quo.'],
+ avarie:['Avarie','Une dépense imprévue. L’assurance en paie 75 %.'],escale:['Escale','Repos, formation ou assurance.'],
+ rente:['Phare de haute mer','Tu touches vingt fois tes revenus passifs. Le passage suffit.'],ile:['Île à vendre','Une grande entreprise, un seul propriétaire. Trois îles donnent la victoire.'],
+ etoile:['Bonne étoile','Un coup de chance.'],tempete:['Tempête','Tu perds 15 % de ta trésorerie.'],
+ cap:['Le Cap','Avec assez d’argent, tu t’y arrêtes, tu réalises ton rêve et tu gagnes.'],portant:['Vent portant','Tu rejoues aussitôt.']};
+const FAM={immo:'Immobilier',saison:'Saisonnier',activite:'Activité',numerique:'En ligne'};
+
+const J=S=>S.j[S.t];
+const log=(S,m)=>{S.log.unshift(m);S.log.length>60&&S.log.pop();S.dit=m};
+const divid=(S,j)=>j.titres.reduce((a,q,i)=>a+q*TITRES[i].div,0);
+const passif=(S,j)=>Math.round(j.biens.reduce((a,b)=>a+b.flux,0)+divid(S,j)+j.iles.reduce((a,i)=>a+ILES[i].r,0));
+const charges=j=>Math.round(j.imp+j.cou+j.d.reduce((a,d)=>a+d[2],0)+j.enf*j.coutEnf+(j.chat?30:0)+(j.assur?45:0)+j.pretM);
+const flux=(S,j)=>j.sal+passif(S,j)-charges(j);
+const plafond=j=>j.sal*6;
+const peutEmprunter=(j,m)=>j.zone==='lagon'&&j.pret+m<=plafond(j);
+const manque=(j,p)=>Math.max(0,Math.ceil((p-j.cash)/1000)*1000);
+const valeur=(S,b,k)=>arr(b.prix*METEO[S.meteo].vente*k)-b.dette;
+const partir=(S,j=J(S))=>j.zone==='lagon'&&passif(S,j)>=charges(j);
+const net=(S,j)=>Math.round(j.cash-j.pret+j.biens.reduce((a,b)=>a+b.prix-b.dette,0)+j.titres.reduce((a,q,i)=>a+q*S.cours[i],0)+j.iles.reduce((a,i)=>a+ILES[i].p,0));
+
+function offre(S,petit){let o;do o=pick(OFFRES);while((petit&&o[4]>5000)||S.quai.some(q=>q&&q.n===o[0]));
+ const v=.88+R()*.24,k=1.6+R()*.4;const app=arr(o[4]*v,50);return{n:o[0],d:o[1],f:o[2],prix:o[3]===o[4]?app:arr(o[3]*v,100),app,flux:arr(o[5]*v*k,5)}}
+// En immobilier et saisonnier, la remise météo réduit l'apport et le prix d'autant.
+const apport=(S,o)=>arr(o.app*METEO[S.meteo].achat,50);
+function nouveau(js,rythme=1){
+ const S={v:1,j:[],t:0,tour:1,phase:'lancer',dec:null,log:[],dit:'',meteo:'calme',quai:[],cours:TITRES.map(t=>t.p),iles:ILES.map(()=>-1),rythme,fin:null};
+ S.j=js.map((x,i)=>{const m=x.metier>=0?METIERS[x.metier]:pick(METIERS);return{nom:x.nom,bot:x.bot,style:x.style||0,c:x.c??i,metier:m.n,sal:m.sal,imp:m.imp,cou:m.cou,d:m.d.map(d=>[...d]),cash:m.ep*rythme,
+  coutEnf:arr(m.sal*.07),enf:0,chat:false,assur:false,form:0,pret:0,pretM:0,biens:[],titres:[0,0,0],iles:[],moral:4,saut:0,zone:'lagon',pos:0,reve:x.reve>=0?x.reve:Math.floor(R()*REVES.length),out:false,tours:0,sortie:0}});
+ for(let i=0;i<3;i++)S.quai.push(offre(S,i<2));
+ log(S,'Les voiles sont prêtes. '+S.j[0].nom+' ouvre la partie.');return S}
+
+function emprunter(S,j,m){j.pret+=m;j.pretM+=Math.round(m*METEO[S.meteo].taux);j.cash+=m}
+function rembourser(j,m){m=Math.min(m,j.pret,j.cash);if(m<=0)return;j.pretM=m>=j.pret?0:Math.round(j.pretM*(1-m/j.pret));j.pret-=m;j.cash-=m}
+function solder(j,i){const d=j.d[i];if(!d||j.cash<d[1])return false;j.cash-=d[1];j.d.splice(i,1);return true}
+function vendre(S,j,i,k=.9){const b=j.biens[i];if(!b)return 0;const v=valeur(S,b,k);if(v<0)return 0;j.cash+=v;j.biens.splice(i,1);log(S,`${j.nom} vend « ${b.n} » et encaisse ${eur(v)}.`);return v}
+function vendreTitre(S,j,i,q){q=Math.min(q,j.titres[i]);j.titres[i]-=q;j.cash+=Math.round(q*S.cours[i])}
+function payer(S,j,m){j.cash-=Math.round(m);
+ while(j.cash<0){
+  if(j.zone==='large'){j.cash=0;break}
+  const q=j.titres.findIndex(q=>q>0);
+  if(q>=0){vendreTitre(S,j,q,j.titres[q]);continue}
+  if(peutEmprunter(j,1000)){emprunter(S,j,1000);continue}
+  const i=j.biens.map((b,i)=>[valeur(S,b,.9),i]).filter(x=>x[0]>0).sort((a,b)=>a[0]-b[0])[0];
+  if(i){vendre(S,j,i[1]);continue}
+  j.out=true;j.cash=0;log(S,`${j.nom} fait naufrage : plus de crédit, plus rien à vendre.`);break}}
+function moral(S,j,n){j.moral=Math.min(5,j.moral+n);if(j.moral<=0){j.moral=3;j.saut++;log(S,`${j.nom} n’a plus le moral et passera un tour à récupérer.`)}}
+function paie(S,j){const f=flux(S,j);if(f>=0)j.cash+=f;else payer(S,j,-f);log(S,`${j.nom} passe au phare : ${f>=0?'+':'−'}${eur(Math.abs(f))}.`)}
+function rente(S,j){const r=passif(S,j)*20;j.cash+=r;log(S,`${j.nom} touche sa rente de haute mer : +${eur(r)}.`)}
+function hisser(S){const j=J(S);if(S.phase!=='lancer'||!partir(S,j))return false;
+ // Le salaire et les charges restent au port, les dettes sont soldées avec le lagon.
+ j.zone='large';j.pos=0;j.sal=0;j.imp=j.cou=j.enf=j.pret=j.pretM=0;j.d=[];j.chat=j.assur=false;j.saut=0;j.sortie=j.tours;j.cash+=passif(S,j)*20;
+ log(S,`${j.nom} hisse les voiles et quitte le lagon !`);return true}
+
+function lancer(S){const j=J(S);if(S.phase!=='lancer')return null;const de=1+Math.floor(R()*6),ch=[];j.tours++;
+ const T=j.zone==='lagon'?LAGON:LARGE;S.dit='';
+ for(let k=0;k<de;k++){j.pos=(j.pos+1)%T.length;ch.push(j.pos);const c=T[j.pos];
+  if(c==='phare')paie(S,j);if(c==='rente')rente(S,j);
+  if(j.out)break;
+  if(c==='cap'&&j.cash>=REVES[j.reve].p)break}
+ S.phase='fin';if(!j.out)arrive(S,j,T[j.pos]);verif(S);return{de,ch}}
+function arrive(S,j,c){
+ const dec=o=>{S.dec={c,...o};S.phase='choix'};
+ if(c==='quai'||c==='vie'||c==='escale')dec({});
+ else if(c==='criee')dec({k:.95+Math.round(R()*30)/100});
+ else if(c==='tentation'){const t=pick(TENTATIONS),k=j.metier&&j.sal>3000?1.5:1;dec({n:t[0],d:t[1],p:arr(t[2]*k),m:t[3]||0})}
+ else if(c==='avarie'){const a=pick(AVARIES),p=arr(a[2]*(j.sal>3000?1.4:1)*(j.assur?.25:1));payer(S,j,p);if(a[3])j.saut+=a[3];
+  log(S,`${j.nom}, avarie : ${a[0].toLowerCase()}${p?' (−'+eur(p)+')':''}.`);if(!j.out)dec({n:a[0],d:a[1],p,s:a[3]||0,info:1})}
+ else if(c==='vent'){const v=pick(VENTS),e=v[2];
+  if(e.f)S.j.forEach(x=>x.biens.forEach(b=>{if(b.f===e.f)b.flux=arr(b.flux*e.k,5)}));
+  if(e.m)S.meteo=e.m;
+  if(e.b)S.cours=S.cours.map((p,i)=>borne(p*e.b,i));
+  if(e.c)S.j.forEach(x=>{if(!x.out&&x.zone==='lagon')e.c>0?x.cash+=e.c:payer(S,x,-e.c)});
+  log(S,`${v[0]}. ${v[1]}`);if(!j.out)dec({n:v[0],d:v[1],info:1})}
+ else if(c==='ile'){const i=LARGE.slice(0,j.pos).filter(x=>x==='ile').length,p=S.iles[i];
+  if(p<0)dec({i});else if(p!==S.t){const l=ILES[i].r*5;payer(S,j,l);S.j[p].cash+=l;log(S,`${j.nom} fait halte chez ${S.j[p].nom} (${ILES[i].n}) et paie ${eur(l)}.`)}else log(S,`${j.nom} rend visite à son île : ${ILES[i].n}.`)}
+ else if(c==='etoile'){const g=pick([8000,12000,20000]);j.cash+=g;log(S,`Bonne étoile : ${j.nom} gagne ${eur(g)}.`)}
+ else if(c==='tempete'){const p=Math.round(j.cash*.15);j.cash-=p;log(S,`Tempête ! ${j.nom} perd ${eur(p)}.`)}
+ else if(c==='portant'){S.phase='lancer';log(S,`Vent portant : ${j.nom} rejoue.`)}
+ else if(c==='cap'){if(j.cash>=REVES[j.reve].p){j.cash-=REVES[j.reve].p;gagne(S,j,'reve')}else log(S,`${j.nom} aperçoit le Cap, mais il manque ${eur(REVES[j.reve].p-j.cash)}.`)}
+ else S.dit||log(S,`${j.nom} fait halte au phare.`)}
+const borne=(p,i)=>Math.round(Math.min(TITRES[i].max,Math.max(TITRES[i].min,p))*10)/10;
+function gagne(S,j,pq){S.fin={g:S.j.indexOf(j),pq};S.phase='termine';S.dec=null;log(S,pq==='reve'?`${j.nom} réalise son rêve : ${REVES[j.reve].n.toLowerCase()} !`:pq==='iles'?`${j.nom} possède trois îles et remporte la partie !`:`${j.nom} reste seul à flot et remporte la partie !`)}
+function verif(S){if(S.fin)return;const v=S.j.filter(j=>!j.out);
+ if(!v.length||(!v.some(j=>!j.bot)&&S.j.some(j=>!j.bot))){S.fin={g:-1,pq:'naufrage'};S.phase='termine';S.dec=null}
+ else if(S.j.length>1&&v.length===1)gagne(S,v[0],'seul')}
+
+/* Actions disponibles pendant une décision. Renvoie false si l'action est impossible. */
+function choix(S,a,x){const j=J(S),D=S.dec;if(!D)return false;const clos=()=>{S.dec=null;S.phase=S.fin?'termine':'fin';return true};
+ if(a==='passer'){if(D.c==='tentation')return false;if(D.c==='quai')S.dit=`${j.nom} laisse passer les offres.`;return clos()}
+ if(D.c==='quai'&&a==='acheter'){const o=S.quai[x];if(!o)return false;const p=apport(S,o),m=manque(j,p);if(m&&!peutEmprunter(j,m))return false;if(m)emprunter(S,j,m);
+  const dette=o.prix-o.app;j.cash-=p;j.biens.push({n:o.n,f:o.f,prix:o.prix,dette,flux:o.flux,paye:p});S.quai[x]=null;S.quai[x]=offre(S,x<2);
+  log(S,`${j.nom} achète « ${o.n} » : +${eur(o.flux)} par mois.`);return clos()}
+ if(D.c==='tentation'){if(a==='craquer'){payer(S,j,D.p);if(D.m)j.cou+=D.m;log(S,`${j.nom} craque : ${D.n.toLowerCase()}, ${eur(D.p)}.`);if(!j.out)moral(S,j,1);clos();verif(S);return true}
+  if(a==='resister'){log(S,`${j.nom} résiste à la tentation.`);moral(S,j,-1);return clos()}}
+ if(D.c==='escale'){
+  if(a==='repos'){log(S,`${j.nom} se repose et retrouve le sourire.`);moral(S,j,2);return clos()}
+  if(a==='former'){const p=coutForm(j);if(j.form>=3||j.cash<p)return false;j.cash-=p;const g=arr(j.sal*.08);j.sal+=g;j.form++;log(S,`${j.nom} se forme : salaire +${eur(g)}.`);return clos()}
+  if(a==='assurer'){if(j.assur)return false;j.assur=true;log(S,`${j.nom} s’assure contre les avaries.`);return clos()}}
+ if(D.c==='vie'){
+  if(a==='enfant'){if(j.enf>=3)return false;j.enf++;log(S,`Un enfant rejoint l’équipage de ${j.nom}.`);moral(S,j,3);return clos()}
+  if(a==='chat'){if(j.chat)return false;j.chat=true;log(S,`${j.nom} adopte un chat de bord.`);moral(S,j,1);return clos()}}
+ if(D.c==='criee'){if(a==='vendre')return vendre(S,j,x,D.k)>0;
+  if(a==='titre'){const q=x[1],p=Math.round(q*S.cours[x[0]]);if(q<=0||p>j.cash)return false;j.cash-=p;j.titres[x[0]]+=q;log(S,`${j.nom} achète ${q} parts de ${TITRES[x[0]].n}.`);return true}}
+ if(D.c==='ile'&&a==='ile'){const I=ILES[D.i];if(j.cash<I.p)return false;j.cash-=I.p;j.iles.push(D.i);S.iles[D.i]=S.t;log(S,`${j.nom} achète : ${I.n}.`);clos();if(j.iles.length>=3)gagne(S,j,'iles');return true}
+ return false}
+const coutForm=j=>arr(j.sal*.7,50);
+function finTour(S){if(S.fin||S.phase!=='fin'&&!J(S).out)return;S.dec=null;
+ for(let g=0;g<60;g++){S.t++;
+  if(S.t>=S.j.length){S.t=0;S.tour++;S.cours=S.cours.map((p,i)=>borne(p*(1+METEO[S.meteo].b*(TITRES[i].vol*5+.3)+(R()*2-1)*TITRES[i].vol),i));
+   if(S.tour%5===0){const k=pick(Object.keys(METEO).filter(m=>m!==S.meteo));S.meteo=k;log(S,`La météo tourne : ${METEO[k].n.toLowerCase()}. ${METEO[k].d}`)}
+   if(S.tour%3===0){const i=Math.floor(R()*3);S.quai[i]=null;S.quai[i]=offre(S,i<2)}}
+  const j=J(S);if(j.out)continue;if(j.saut>0){j.saut--;log(S,`${j.nom} passe son tour.`);continue}break}
+ S.phase='lancer'}
+
+/* Bots : 0 prudent, 1 équilibré, 2 audacieux */
+const STYLES=['prudent','équilibré','audacieux'];
+function botAvant(S){const j=J(S);if(partir(S,j)){hisser(S);return}
+ if(j.zone!=='lagon')return;const r=[2500,1500,800][j.style];
+ if(j.pret&&j.cash>r+1000)rembourser(j,Math.floor((j.cash-r)/1000)*1000);
+ for(let i=j.d.length;i--;)if(j.d[i][2]/j.d[i][1]>.03&&j.cash>j.d[i][1]+r)solder(j,i)}
+function botChoix(S){const j=J(S),D=S.dec;if(!D)return;const r=[1500,700,0][j.style];
+ if(D.c==='quai'){const t=METEO[S.meteo].taux;const c=S.quai.map((o,i)=>{const p=apport(S,o),m=manque(j,p);return{i,p,m,g:o.flux-m*t,y:o.flux/p}})
+   .filter(o=>o.m?(j.style>0&&peutEmprunter(j,o.m)&&o.m<=o.p*[0,.35,.6][j.style]&&flux(S,j)+o.g>100):j.cash-o.p>=(o.p<3000?r/2:r)).sort((a,b)=>b.g-a.g)[0];
+  return c?choix(S,'acheter',c.i):choix(S,'passer')}
+ if(D.c==='tentation')return choix(S,j.moral<=2||D.p<j.cash*.04&&!D.m?'craquer':'resister');
+ if(D.c==='escale'){if(j.moral>2&&j.form<2&&j.cash>coutForm(j)+r+800)return choix(S,'former');if(j.moral>3&&!j.assur&&j.style===0)return choix(S,'assurer');return choix(S,'repos')}
+ if(D.c==='vie')return j.moral<3&&!j.chat?choix(S,'chat'):choix(S,'passer');
+ if(D.c==='criee'){for(let i=j.biens.length;i--;){const b=j.biens[i];if(valeur(S,b,D.k)>b.flux*30)vendre(S,j,i,D.k)}return choix(S,'passer')}
+ if(D.c==='ile'){const I=ILES[D.i];if(j.cash>=I.p&&(j.iles.length===2||j.cash<REVES[j.reve].p))return choix(S,'ile');return choix(S,'passer')}
+ return choix(S,'passer')}
+return{METIERS,REVES,TITRES,ILES,LAGON,LARGE,NOMS,METEO,FAM,STYLES,eur,J,passif,charges,flux,plafond,peutEmprunter,manque,valeur,partir,net,apport,nouveau,emprunter,rembourser,solder,vendre,vendreTitre,hisser,lancer,choix,coutForm,finTour,verif,botAvant,botChoix}
+})();
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),eur=E.eur,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COUL=['#f0553a','#ffc93c','#7a4fc4','#2f9e5b','#ff8fb8','#ffffff'],NC=['corail','jaune','violet','vert','rose','blanc'];
+const CLE='grand-large-v1';
+let S=null,occupe=false,vue=0,son=true,vite=false,jeton=0,pageRegles=false,equipe;
+const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE))}catch{return null}};
+const garder=()=>{try{localStorage.setItem(CLE,JSON.stringify({S,son,vite,equipe}))}catch{}};
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dodo=ms=>new Promise(r=>setTimeout(r,vite?ms*.3:ms));
+
+/* ---------- dessins ---------- */
+const TC={phare:'#ffc93c',quai:'#2f9e5b',tentation:'#ff8fb8',vent:'#8fd3f0',criee:'#f7a23b',vie:'#c7a4ee',avarie:'#f0553a',escale:'#ffe9b8',rente:'#ffc93c',ile:'#2f9e5b',etoile:'#c7a4ee',tempete:'#7f9fb0',cap:'#f0553a',portant:'#8fd3f0'};
+const phareI='<path d="M-5 14-3-5H3L5 14Z" fill="#fff"/><path d="M-4 4H4L5 10H-5Z" fill="#f0553a"/><path d="M-5-5h10l-5-7Z" fill="#0a2f42"/><path d="M6-8 15-12V-3ZM-6-8-15-12V-3Z" fill="#fff"/>';
+const ICO={phare:phareI,rente:phareI,
+ quai:'<path d="M-12-6 0-12 12-6V8L0 14-12 8Z" fill="#ffe9b8"/><path d="M-12-6 0 0V14L-12 8Z" fill="#d9a95c"/><path d="M-12-6 0 0 12-6M0 0V14" fill="none" stroke="#0a2f42" stroke-width="2"/>',
+ tentation:'<path d="M-7 0H7L0 15Z" fill="#d9a95c"/><circle cx="-4" cy="-3" r="6" fill="#fff"/><circle cx="4" cy="-3" r="6" fill="#7a3b2e"/><circle cy="-9" r="6" fill="#f0553a"/>',
+ vent:'<path d="M-14-5H4a4 4 0 1 0-4-4M-14 1H10a4 4 0 1 1-4 5M-10 7H-1a4 4 0 1 1-4 4" fill="none" stroke="#0a2f42" stroke-width="3" stroke-linecap="round"/>',
+ criee:'<path d="M-11 7c4-4 2-17 11-17S7 3 11 7Z" fill="#fff"/><path d="M0-10c9 0 7 13 11 17H3C5 0 4-8 0-10Z" fill="#cfe0e4"/><circle cy="10" r="4" fill="#0a2f42"/>',
+ vie:'<path d="M0 12C-22-2-8-16 0-6 8-16 22-2 0 12Z" fill="#f0553a"/>',
+ avarie:'<path d="M3-15-9 3H-1L-4 15 9-4H1Z" fill="#fff"/>',
+ escale:'<path d="M-13 0A13 12 0 0 1 13 0Z" fill="#f0553a"/><path d="M-5 0Q-4-9 0-12 4-9 5 0Z" fill="#fff"/><path d="M0 0V13M-9 13H9" stroke="#0a2f42" stroke-width="3" stroke-linecap="round"/>',
+ ile:'<path d="M-14 10Q0-1 14 10Z" fill="#ffe9b8"/><path d="M0 5Q3-3 0-8" stroke="#7a4b2a" stroke-width="3" fill="none"/><path d="M0-8q-10-5-12 3 7-4 12-3Zm0 0Q9-14 13-5 6-8 0-8Z" fill="#c9f29b"/>',
+ etoile:'<path d="M0-14 4-4 14-4 6 3 9 13 0 7-9 13-6 3-14-4-4-4Z" fill="#fff"/>',
+ tempete:'<path d="M-9 2a6 6 0 0 1 1-12A8 8 0 0 1 7-9a6 6 0 0 1 2 11Z" fill="#fff"/><path d="M2 1-5 9H0L-2 15 6 6H1Z" fill="#ffc93c"/>',
+ cap:'<path d="M-7 14V-14" stroke="#0a2f42" stroke-width="3" stroke-linecap="round"/><path d="M-6-13Q2-17 12-11 6-6 11-1 2-6-6-2Z" fill="#fff"/>',
+ portant:'<path d="M-12-9-3 0-12 9M0-9 9 0 0 9" fill="none" stroke="#0a2f42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'};
+const rond=c=>`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="22" fill="${TC[c]}" stroke="#0a2f42" stroke-width="3"/>${ICO[c]}</svg>`;
+const bateau=c=>`<ellipse cy="13" rx="20" ry="4" fill="#083d56" opacity=".35"/><path d="M1-26Q19-12 16 4H1Z" fill="${COUL[c]}" stroke="#0a2f42" stroke-width="2"/><path d="M-2-20Q-13-8-14 4H-2Z" fill="#fff" stroke="#0a2f42" stroke-width="2"/><path d="M-20 5H20Q15 15 9 15H-11Q-17 14-20 5Z" fill="#8a4b2d" stroke="#0a2f42" stroke-width="2"/><path d="M-19 6H19L18 9H-17Z" fill="#ffe9b8"/>`;
+const palmier=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="8" cy="2" rx="20" ry="5" fill="#0a2f42" opacity=".18"/><path d="M-3 0Q6-22 1-44L6-45Q12-20 5 1Z" fill="#8a4b2d"/><g fill="#23834b"><path d="M3-45Q-18-62-31-40-14-48 3-45Z"/><path d="M3-45Q24-66 36-41 18-49 3-45Z"/><path d="M3-45Q-14-38-18-19-6-34 3-45Z"/></g><g fill="#3cb368"><path d="M3-45Q0-70-19-69-4-60 3-45Z"/><path d="M3-45Q21-40 23-21 13-36 3-45Z"/></g></g>`;
+const maison=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0V-20H16V0Z" fill="#fff"/><path d="M4 0V-20H16V0Z" fill="#cfe0e4"/><path d="M-20-19-9-35H11L20-19Z" fill="${c}"/><path d="M-9 0V-11H-2V0Z" fill="#0f7f96"/><path d="M7-14h5v6H7Z" fill="#0a2f42"/></g>`;
+const ilot=(x,y,s,x2='')=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="4" cy="8" rx="66" ry="27" fill="#35c3b8" opacity=".6"/><path d="M-50 6Q-40-16-6-14 38-20 50 4 40 20 0 20-42 20-50 6Z" fill="#ffe9b8"/><path d="M-34 2Q-26-15 0-12 30-16 36 1 20 9 0 9-26 10-34 2Z" fill="#54b56a"/>${x2}</g>`;
+const vague=(x,y)=>`<path d="M${x} ${y}q7-7 14 0t14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>`;
+const CH={lagon:'M320 82C440 58 562 120 566 230 570 320 520 350 540 440 555 535 440 580 330 565 230 555 190 582 120 526 50 465 95 390 80 310 60 190 180 98 320 82Z',large:'M700 330C690 200 760 98 900 88 1010 80 1060 130 1130 170 1200 215 1190 320 1160 400 1140 500 1080 565 960 560 860 556 820 530 770 480 725 435 704 400 700 330Z'};
+const PTS={};
+function dessiner(){
+ $('carte').innerHTML=`<defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" x2="1240" y1="0" y2="300"><stop offset=".3" stop-color="#1496a5"/><stop offset=".95" stop-color="#0a5674"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#54dccb"/><stop offset="1" stop-color="#2fb9b4"/></linearGradient><linearGradient id="g3" x2="1" y2="1"><stop stop-color="#74c96f"/><stop offset="1" stop-color="#2f9e5b"/></linearGradient></defs>
+ <rect x="-3000" y="-3000" width="7400" height="6600" fill="url(#g1)"/>
+ <path d="M310 14C480-6 640 70 628 220 622 320 590 350 606 450 620 600 470 650 320 632 200 624 140 650 60 580-30 500 34 390 12 310-20 140 150 28 310 14Z" fill="#fff" opacity=".22"/>
+ <path d="M310 26C470 8 624 80 614 222 608 320 576 350 592 450 604 588 466 634 320 620 205 612 146 636 72 570-12 494 48 390 26 310-2 150 156 42 310 26Z" fill="url(#g2)"/>
+ ${[[-90,60],[-140,330],[-70,600],[660,70],[655,560],[1210,90],[1220,480],[760,250],[1040,250],[880,470],[1060,450],[1280,300],[300,-60],[900,-70],[250,700],[1000,690]].map(p=>vague(...p)).join('')}
+ <path d="M190 342C160 230 240 150 330 148 440 146 500 220 478 320 470 380 490 420 440 470 380 512 300 500 230 490 160 470 205 400 190 342Z" fill="#0a6f78" opacity=".35" transform="translate(6 12)"/>
+ <path d="M190 342C160 230 240 150 330 148 440 146 500 220 478 320 470 380 490 420 440 470 380 512 300 500 230 490 160 470 205 400 190 342Z" fill="#ffe9b8"/>
+ <path d="M212 340C190 240 260 172 332 170 420 168 474 226 456 316 446 370 466 410 424 446 372 480 306 470 250 460 196 440 224 396 212 340Z" fill="url(#g3)"/>
+ <path d="M238 300Q300 170 346 226 366 196 440 300 400 326 340 318 280 326 238 300Z" fill="#2b8c55"/><path d="M300 214Q326 196 346 226 344 262 322 252 306 262 290 232Z" fill="#fff" opacity=".85"/><path d="M346 226Q366 196 440 300 400 326 340 318 366 270 346 226Z" fill="#0a2f42" opacity=".14"/>
+ <path d="M246 452Q300 390 350 408 400 420 430 372" fill="none" stroke="#ffe9b8" stroke-width="11" stroke-linecap="round"/>
+ ${maison(272,378,'#f0553a')}${maison(322,390,'#0f7f96',1.1)}${maison(372,384,'#f0553a',.95)}${maison(300,442,'#ffc93c',1.05)}${maison(356,452,'#f0553a')}
+ ${palmier(226,420,.9)}${palmier(414,430,1)}${palmier(440,330,.75)}${palmier(224,340,.7)}
+ <g transform="translate(410 490)"><path d="M-24 0H26V8H-24Z" fill="#8a4b2d"/><path d="M-18 8V20M0 8V20M19 8V20" stroke="#5d2f1b" stroke-width="4"/></g>
+ <path d="M566 258C610 280 650 320 700 330" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>
+ ${ilot(870,250,1.15,palmier(-14,2,.75)+palmier(14,4,.6))}${ilot(1035,350,1.25,maison(-8,2,'#f0553a',.8)+palmier(24,4,.7))}${ilot(850,410,.85,palmier(4,4,.9))}
+ <g transform="translate(965 465)"><path d="M-42 6C-36-22 14-24 30-2 38-4 44-12 42-20 50-16 60-20 62-24 64-8 54 8 38 9H-32Q-42 12-42 6Z" fill="#083d56"/><path d="M-41 6Q-10 12 20 8L-32 10Z" fill="#cfe0e4"/><circle cx="-26" cy="-3" r="2.6" fill="#fff"/><path d="M-12-24q-2-12-11-12M-12-24q1-13 11-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+ <g class="escales"><path id="r1" d="${CH.lagon}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/><path id="r2" d="${CH.large}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" opacity=".7"/><g id="pts"></g></g><g id="flotte"></g>`;
+ let h='';for(const [z,id,T] of[['lagon','r1',E.LAGON],['large','r2',E.LARGE]]){const p=$(id),L=p.getTotalLength();PTS[z]=T.map((c,i)=>{const q=p.getPointAtLength(L*i/T.length);
+  h+=`<g class="escale" data-c="${c}" data-z="${z}" data-i="${i}" transform="translate(${q.x} ${q.y})"><title>${E.NOMS[c][0]}</title><circle cy="5" r="30" fill="#083d56" opacity=".35"/><circle r="29" fill="#fff"/><circle r="25" fill="${TC[c]}"/><g transform="scale(1.15)">${ICO[c]}</g></g>`;return[q.x,q.y]})}
+ $('pts').innerHTML=h}
+let zone='lagon';
+function cadrer(){const w=$('mer').clientWidth,h=$('mer').clientHeight,tout=w>=800&&w/h>1.15,acc=!S,cote=!acc&&!tout&&w/h>1.25;
+ document.body.classList.toggle('cote',cote);$('carte').setAttribute('preserveAspectRatio',cote?'xMinYMid':'xMidYMid');
+ $('carte').setAttribute('viewBox',acc?(w/h>1.2?'60 60 940 560':'120 120 400 400'):tout?'-10 -55 1240 770':cote?(zone==='lagon'?'0 5 640 650':'640 5 600 650'):zone==='lagon'?'0 -105 640 960':'640 -105 600 960')}
+function flotte(){const f=$('flotte');if(!S){f.innerHTML=[[575,420,0,1.5],[690,300,1,1.8],[800,520,2,1.6]].map(([x,y,c,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${bateau(c)}</g>`).join('');return}
+ if(f.children.length!==S.j.length||!f.firstElementChild?.classList.contains('bateau'))f.innerHTML=S.j.map(j=>`<g class="bateau"><g>${bateau(j.c)}</g></g>`).join('');
+ S.j.forEach((j,i)=>placer(i,j.zone,j.pos))}
+function placer(i,z,p){const g=$('flotte').children[i];if(!g)return;const [x,y]=PTS[z][p],n=S.j.length,a=n>1?i/n*Math.PI*2:0,r=n>1?17:0;
+ g.style.transform=`translate(${x+Math.cos(a)*r}px,${y-12+Math.sin(a)*r*.7}px)`;g.style.display=S.j[i].out?'none':'';g.firstElementChild.setAttribute('transform',i===S.t?'scale(1.25)':'scale(.9)')}
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+let face=6;const deSvg=()=>`<svg id="de" viewBox="0 0 48 48" role="img" aria-label="Dé : ${face}">${PIPS[face].map(i=>`<circle cx="${12+i%3*12}" cy="${12+Math.floor(i/3)*12}" r="4.6" fill="#0a2f42"/>`).join('')}</svg>`;
+let ac;function bip(f,d=.09,t='triangle'){if(!son)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.09,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
+
+/* ---------- accueil ---------- */
+const BOTS=['Nérée','Coraline','Barnabé','Maëlle','Gaspard','Ondine'];
+const equipeDef=()=>[0,1,2,3,4,5].map(i=>({t:i===0?'h':i<3?'b':'',nom:i?BOTS[i]:'Capitaine',metier:-1,reve:i%E.REVES.length,style:i%3}));
+function accueil(){const L=lire(),rep=L?.S&&!L.S.fin&&L.S.v===1;S=null;jeton++;occupe=false;fermer();document.body.classList.add('accueil');cadrer();flotte();
+ $('panneau').innerHTML=`<h2 style="font-size:28px">L’équipage</h2><p class="petit">De 1 à 6 joueurs sur le même écran. Garde un seul joueur pour une partie en solo.</p>
+ <button id="reprendre" class="lancer" ${rep?'':'hidden'}>Reprendre la partie (tour ${rep?+L.S.tour:''})</button>
+ <div id="places"></div><label class="opt">Durée de la partie<select id="rythme"><option value="1">Classique : épargne normale</option><option value="3">Rapide : épargne de départ triplée</option></select></label>
+ <button id="partez" class="fort lancer">Larguer les amarres</button><p id="err" class="petit" role="status"></p><p class="petit" style="margin-top:12px">Jeu éducatif aux chiffres simplifiés, sans valeur de conseil financier.</p>`;
+ places();$('partez').onclick=()=>{const js=equipe.map((p,i)=>({nom:(p.nom||'').trim()||(p.t==='b'?BOTS[i]:'Joueur '+(i+1)),bot:p.t==='b',metier:+p.metier,reve:+p.reve,style:+p.style,c:i,on:p.t})).filter(p=>p.on);
+  if(!js.some(j=>!j.bot)){$('err').textContent='Il faut au moins un joueur humain à bord.';return}
+  S=E.nouveau(js,+$('rythme').value);demarrer()};
+ $('reprendre').onclick=()=>{S=L.S;demarrer()}}
+function places(){$('places').innerHTML=equipe.map((p,i)=>`<div class="place"><svg viewBox="-22 -28 44 48" aria-hidden="true" style="opacity:${p.t?1:.3}">${bateau(i)}</svg>
+ ${p.t?`<input id="nom${i}" data-k="nom" data-i="${i}" maxlength="14" aria-label="Nom du bateau ${NC[i]}" value="${esc(p.nom)}">`:`<span class="petit">Place libre</span>`}
+ <select id="typ${i}" data-k="t" data-i="${i}" aria-label="Type de joueur ${i+1}" style="width:auto"><option value="" ${p.t?'':'selected'}>Vide</option><option value="h" ${p.t==='h'?'selected':''}>Joueur</option><option value="b" ${p.t==='b'?'selected':''}>Bot</option></select>
+ ${p.t==='h'?`<div class="plus"><select id="met${i}" data-k="metier" data-i="${i}" aria-label="Métier"><option value="-1">Métier au hasard</option>${E.METIERS.map((m,k)=>`<option value="${k}" ${+p.metier===k?'selected':''}>${m.n}, ${eur(m.sal)}</option>`).join('')}</select><select id="rev${i}" data-k="reve" data-i="${i}" aria-label="Rêve">${E.REVES.map((m,k)=>`<option value="${k}" ${+p.reve===k?'selected':''}>${m.n}, ${eur(m.p)}</option>`).join('')}</select></div>`:
+ p.t==='b'?`<div class="plus"><select id="sty${i}" data-k="style" data-i="${i}" aria-label="Caractère du bot">${E.STYLES.map((s,k)=>`<option value="${k}" ${+p.style===k?'selected':''}>Bot ${s}</option>`).join('')}</select></div>`:''}</div>`).join('');
+ $('places').onchange=$('places').oninput=e=>{const{k,i}=e.target.dataset;if(!k)return;equipe[i][k]=e.target.value;garderEq();if(k==='t'&&e.type==='change'){places();$('typ'+i).focus()}}}
+function garderEq(){const L=lire()||{};L.equipe=equipe;try{localStorage.setItem(CLE,JSON.stringify(L))}catch{}}
+function demarrer(){jeton++;occupe=false;document.body.classList.remove('accueil');zone=E.J(S).zone;const h=S.j.findIndex(j=>!j.bot);vue=E.J(S).bot?h:S.t;cadrer();flotte();rendre();$('panneau').scrollTop=0;suite()}
+
+/* ---------- rendu ---------- */
+function rendre(){if(!S)return;const j=E.J(S),m=E.METEO[S.meteo];
+ $('meteo').innerHTML=`<b>${m.n}, tour ${S.tour}</b><span>${m.d}</span>`;
+ $('b-son').textContent=son?'Son oui':'Son non';$('b-vite').textContent=vite?'Rapide':'Normal';$('b-vite').setAttribute('aria-label','Vitesse des bots : '+(vite?'rapide':'normale'));
+ $('dit').textContent=S.dit;
+ let a=deSvg();if(!occupe&&!j.bot&&!S.fin){if(S.phase==='lancer'){a+=`<button id="a-lancer" class="${E.partir(S)?'':'fort'}">Lancer le dé</button>`;if(E.partir(S))a+='<button id="a-hisser" class="fort">Hisser les voiles</button>'}
+  else if(S.phase==='fin')a+='<button id="a-fin" class="fort">Finir le tour</button>'}
+ if(S.fin)a+='<button id="a-bilan" class="fort">Voir le résultat</button>';
+ $('actions').innerHTML=a;
+ const lie=(i,f)=>{const b=$(i);if(b)b.onclick=f};lie('a-lancer',jouer);lie('a-hisser',()=>{E.hisser(S);bip(660,.4);zone='large';cadrer();maj()});lie('a-fin',()=>{E.finTour(S);maj();suite()});lie('a-bilan',bilan);
+ panneau()}
+function maj(){garder();flotte();rendre()}
+function panneau(){const j=S.j[vue],pa=E.passif(S,j),ch=E.charges(j),fl=E.flux(S,j),large=j.zone==='large',rv=E.REVES[j.reve];
+ const moi=!occupe&&vue===S.t&&!j.bot&&!S.fin&&S.phase!=='choix',haut=$('panneau').scrollTop;
+ const l=(n,v,b='')=>`<div class="l"><span>${n}</span><b>${v}</b>${b}</div>`;
+ $('panneau').innerHTML=`<div class="onglets">${S.j.map((x,i)=>`<button data-v="${i}" aria-pressed="${i===vue}" class="${x.out?'hors':''}"><i class="pion" style="background:${COUL[x.c]}"></i><span>${esc(x.nom)}</span></button>`).join('')}</div>
+ <div class="solde"><div><p class="petit">${large?'Au grand large':esc(j.metier)}${j.bot?', bot '+E.STYLES[j.style]:''}</p><p class="gros">${eur(j.cash)}</p></div><p class="petit" style="text-align:right">${large?'Rente par phare':'Paie au phare'}<br><b class="gros" style="font-size:22px;color:${!large&&fl<0?'#b8321b':'#0a2f42'}">${large?'+'+eur(pa*20):(fl<0?'−':'+')+eur(Math.abs(fl))}</b></p></div>
+ <div class="jauge">${large?`<b>${rv.n}</b><div class="barre"><i style="width:${Math.min(100,j.cash/rv.p*100)}%"></i></div><p class="petit">${eur(j.cash)} sur ${eur(rv.p)}, à apporter au Cap. Îles : ${j.iles.length} sur 3.</p>`:
+ `<b>Revenus passifs : ${eur(pa)} sur ${eur(ch)}</b><div class="barre"><i style="width:${Math.min(100,pa/ch*100)}%"></i></div><p class="petit">${pa>=ch?'Objectif atteint : à toi le grand large !':`Encore ${eur(ch-pa)} par mois pour quitter le lagon.`}</p><div class="moral" role="img" aria-label="Moral ${j.moral} sur 5">Moral ${[1,2,3,4,5].map(i=>`<i class="${i<=j.moral?'on':''}"></i>`).join('')}</div>`}</div>
+ ${j.biens.length||j.iles.length?`<h3>Ce que tu possèdes</h3>`.replace('tu possèdes',j.bot?'possède ce bot':'tu possèdes'):`<h3>Investissements</h3><p class="petit">Rien pour l’instant. Les offres arrivent au Quai des affaires.</p>`}
+ ${j.iles.map(i=>l(E.ILES[i].n,'+'+eur(E.ILES[i].r))).join('')}
+ ${j.biens.map((b,i)=>{const v=E.valeur(S,b,.9);return l(`${b.n}<small>${E.FAM[b.f]}${b.dette?', crédit '+eur(b.dette):''}</small>`,'+'+eur(b.flux),moi?`<button data-vendre="${i}" ${v>0?'':'disabled'} title="Vente rapide, 10 % sous le marché">${v>0?'Vendre '+eur(v):'Invendable'}</button>`:'')}).join('')}
+ ${large?'':`<h3>Compte du mois</h3>${l('Salaire',eur(j.sal))}${l('Revenus passifs',eur(pa))}${l('Impôts','−'+eur(j.imp))}${l('Vie courante','−'+eur(j.cou))}
+ ${j.d.map((d,i)=>l(`${d[0]}<small>reste ${eur(d[1])}</small>`,'−'+eur(d[2]),moi&&j.cash>=d[1]?`<button data-solder="${i}">Solder</button>`:'')).join('')}
+ ${j.enf?l(j.enf>1?j.enf+' enfants':'Un enfant','−'+eur(j.enf*j.coutEnf)):''}${j.chat?l('Chat de bord','−30 €'):''}${j.assur?l('Assurance','−45 €'):''}
+ ${j.pret?l(`Prêt bancaire<small>reste ${eur(j.pret)}</small>`,'−'+eur(j.pretM)):''}
+ <div class="l tot"><span>Il reste</span><b>${fl<0?'−':''}${eur(Math.abs(fl))}</b></div>
+ ${moi?`<div class="rang"><button id="emp" ${E.peutEmprunter(j,1000)?'':'disabled'}>Emprunter 1 000 €</button><button id="remb" ${j.pret&&j.cash>=Math.min(1000,j.pret)?'':'disabled'}>Rembourser 1 000 €</button></div><p class="petit">Un prêt coûte ${Math.round(E.METEO[S.meteo].taux*100)} % par mois. Plafond : ${eur(E.plafond(j))}.</p>`:''}`}
+ <h3>Bourse</h3>${E.TITRES.map((t,i)=>l(`${t.n}<small>${j.titres[i]} parts, cours ${S.cours[i].toLocaleString('fr-FR')} €</small>`,eur(j.titres[i]*S.cours[i]),moi&&j.titres[i]?`<button data-titre="${i}">Vendre</button>`:'')).join('')}
+ <h3>Sur le quai</h3>${S.quai.map(o=>l(`${o.n}<small>apport ${eur(E.apport(S,o))}</small>`,'+'+eur(o.flux))).join('')}
+ <h3>Journal de bord</h3><ul id="journal">${S.log.slice(0,14).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ $('panneau').scrollTop=haut}
+$('panneau').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset,j=S.j[vue];
+ if(d.v){vue=+d.v;$('panneau').scrollTop=0;return panneau()}
+ if(occupe||vue!==S.t||j.bot)return;
+ if(d.vendre)E.vendre(S,j,+d.vendre);else if(d.solder)E.solder(j,+d.solder);else if(d.titre)E.vendreTitre(S,j,+d.titre,1e9);
+ else if(b.id==='emp')E.emprunter(S,j,1000);else if(b.id==='remb')E.rembourser(j,1000);else return;bip(520);maj()});
+
+/* ---------- fenêtres ---------- */
+function ouvrir(h){$('boite').innerHTML=h;$('voile').classList.add('on');$('boite').scrollTop=0;$('boite').focus({preventScroll:true})}
+function fermer(){$('voile').classList.remove('on')}
+const tete=(c,t,d)=>`<header>${rond(c)}<div><h2 id="bt">${t}</h2><p class="petit">${d}</p></div></header>`;
+const btn=(a,t,s='',o={})=>`<button data-a="${a}" ${o.x!=null?`data-x="${o.x}"`:''} ${o.off?'disabled':''} class="${o.f?'fort':''}">${t}${s?`<small>${s}</small>`:''}</button>`;
+function decision(){const D=S.dec,j=E.J(S),n=E.NOMS[D.c];
+ const fonds=`<p class="fonds">${esc(j.nom)} : ${eur(j.cash)} en caisse${j.zone==='lagon'?`, ${eur(E.flux(S,j))} par paie, moral ${j.moral} sur 5`:''}</p>`;let h='';
+ if(D.c==='quai')h=tete('quai',n[0],'Choisis une offre, ou laisse-la aux autres.')+fonds+`<div class="offres">${S.quai.map((o,i)=>{const p=E.apport(S,o),m=E.manque(j,p),ok=!m||E.peutEmprunter(j,m);return`<div class="offre"><h3>${o.n}</h3><p>${o.d}</p><dl><dt>À payer</dt><dd>${eur(p)}</dd>${o.prix>o.app?`<dt>Crédit lié</dt><dd>${eur(o.prix-o.app)}</dd>`:''}<dt>Revenu net / mois</dt><dd>+${eur(o.flux)}</dd><dt>Rendement / mois</dt><dd>${(o.flux/p*100).toFixed(1).replace('.',',')} %</dd></dl>${btn('acheter',!ok?'Hors de portée':m?`Emprunter ${eur(m)} et acheter`:'Acheter',m&&ok?`Prêt : −${eur(m*E.METEO[S.meteo].taux)} par mois`:'',{x:i,off:!ok,f:!m})}</div>`}).join('')}</div><div class="choix">${btn('passer','Laisser passer')}</div>`;
+ else if(D.c==='tentation')h=tete(D.c,D.n,D.d)+fonds+`<div class="choix">${btn('craquer',`Craquer pour ${eur(D.p)}`,`Moral +1${D.m?`, charges +${eur(D.m)} par mois`:''}`)}${btn('resister','Résister',j.moral<=1?'Moral à zéro : tu passeras un tour':'Moral −1')}</div>`;
+ else if(D.c==='escale')h=tete(D.c,n[0],'Une seule activité avant de repartir.')+fonds+`<div class="choix">${btn('repos','Se reposer','Moral +2')}${btn('former',`Se former pour ${eur(E.coutForm(j))}`,j.form>=3?'Tu as déjà suivi les trois formations':`Salaire +${eur(j.sal*.08)} par mois environ`,{off:j.form>=3||j.cash<E.coutForm(j)})}${btn('assurer',j.assur?'Déjà assuré':'S’assurer pour 45 € par mois','Les avaries coûtent 75 % de moins',{off:j.assur})}${btn('passer','Repartir sans rien faire')}</div>`;
+ else if(D.c==='vie')h=tete(D.c,n[0],'Que veux-tu pour la suite du voyage ?')+fonds+`<div class="choix">${btn('enfant',j.enf?'Agrandir encore la famille':'Accueillir un enfant',`Moral +3, charges +${eur(j.coutEnf)} par mois`,{off:j.enf>=3})}${btn('chat',j.chat?'Le chat est déjà à bord':'Adopter un chat','Moral +1, charges +30 € par mois',{off:j.chat})}${btn('passer','Garder le cap actuel')}</div>`;
+ else if(D.c==='criee')h=tete(D.c,n[0],`Aujourd’hui, les acheteurs paient ${Math.round(D.k*100)} % du prix du marché.`)+fonds+
+  `<h3>Vendre un bien</h3>${j.biens.length?j.biens.map((b,i)=>{const v=E.valeur(S,b,D.k);return`<div class="l"><span>${b.n}<small>payé ${eur(b.paye)}, rapporte ${eur(b.flux)} par mois</small></span>${btn('vendre',v>0?eur(v):'Invendable','',{x:i,off:v<=0})}</div>`}).join(''):'<p class="petit">Tu n’as encore rien à vendre.</p>'}
+  <h3>Acheter des titres</h3>${E.TITRES.map((t,i)=>{const c=S.cours[i],q=[10,50,Math.floor(j.cash/c)];return`<div class="l" style="flex-wrap:wrap"><span style="flex:1 1 150px">${t.n}<small>${c.toLocaleString('fr-FR')} € la part, ${t.div?`dividende ${t.div.toLocaleString('fr-FR')} € par mois`:'aucun dividende, très agité'}. Tu en as ${j.titres[i]}.</small></span>${q.map((k,z)=>btn('titre',z<2?'+'+k:'Max','',{x:i+','+k,off:k<1||k*c>j.cash})).join('')}</div>`}).join('')}<div class="choix">${btn('passer','Quitter la criée','',{f:1})}</div>`;
+ else if(D.c==='ile'){const I=E.ILES[D.i];h=tete(D.c,I.n,'Cette île cherche son propriétaire. Trois îles donnent la victoire.')+fonds+`<div class="choix">${btn('ile',`Acheter pour ${eur(I.p)}`,`Revenus +${eur(I.r)}, soit +${eur(I.r*20)} à chaque phare`,{off:j.cash<I.p,f:1})}${btn('passer','Continuer la route')}</div>`}
+ else h=tete(D.c,D.n,D.d)+(D.c==='avarie'?`<p class="fonds">${D.p?'Tu paies '+eur(D.p)+(j.assur?', grâce à l’assurance':''):'Rien à payer'}${D.s?'. Tu passeras ton prochain tour.':'.'}</p>`:fonds)+`<div class="choix">${btn('passer','Compris','',{f:1})}</div>`;
+ ouvrir(h)}
+$('boite').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{a,x}=b.dataset;
+ if(b.id==='ferme'){pageRegles=false;fermer();return S&&suite()}
+ if(b.id==='quitter')return accueil();if(b.id==='rejouer'){S=null;garder();return accueil()}
+ if(!a||!S?.dec||occupe||E.J(S).bot)return;
+ if(E.choix(S,a,a==='titre'?x.split(',').map(Number):+x)){bip(a==='passer'?330:600,.14);fermer();maj();suite()}});
+function regles(){pageRegles=true;ouvrir(`<div class="regles"><h2 id="bt">Règles du jeu</h2>
+ <h3>Le but</h3><p>Tu commences dans le lagon, avec un salaire, des charges et des dettes. Achète des biens et des activités qui rapportent chaque mois. Quand tes revenus passifs couvrent toutes tes charges, hisse les voiles vers le grand large.</p>
+ <p>Au large, le premier qui atteint le Cap avec le prix de son rêve gagne. Posséder trois îles donne aussi la victoire. En solo, essaie d’y arriver en un minimum de tours.</p>
+ <h3>Ton tour</h3><p>Lance le dé, avance, règle ta case, gère tes comptes, puis finis ton tour. Avant et après le dé, tu peux vendre, emprunter, rembourser ou solder une dette pour alléger tes charges.</p>
+ <h3>Le moral</h3><p>À zéro, tu passes un tour. Le repos, la famille et les petits plaisirs le remontent.</p>
+ <h3>La météo économique</h3><p>Elle change tous les cinq tours et parfois sur un coup de vent. ${Object.values(E.METEO).map(m=>`<b>${m.n}</b> : ${m.d}`).join(' ')}</p>
+ <h3>À court d’argent</h3><p>Tes titres sont vendus, puis la banque prête, puis tes biens partent en vente rapide. S’il ne reste rien, c’est le naufrage.</p>
+ <h3>Cases du lagon</h3><div class="leg">${[...new Set(E.LAGON)].map(c=>`<div>${rond(c)}<span><b>${E.NOMS[c][0]}.</b> ${E.NOMS[c][1]}</span></div>`).join('')}</div>
+ <h3>Cases du large</h3><div class="leg">${[...new Set(E.LARGE)].map(c=>`<div>${rond(c)}<span><b>${E.NOMS[c][0]}.</b> ${E.NOMS[c][1]}</span></div>`).join('')}</div>
+ <button id="ferme" class="fort">Fermer les règles</button></div>`)}
+function bilan(){const g=S.j[S.fin.g],cl=[...S.j].sort((a,b)=>(b===g)-(a===g)||a.out-b.out||(b.zone==='large')-(a.zone==='large')||E.net(S,b)-E.net(S,a));
+ ouvrir(tete(g?'cap':'tempete',g?`${esc(g.nom)} remporte la partie`:'Naufrage',esc(S.log[0]))+cl.map((j,i)=>`<div class="l"><span><i class="pion" style="background:${COUL[j.c]};display:inline-block"></i> ${i+1}. ${esc(j.nom)}<small>${esc(j.metier)}, ${j.tours} lancer${j.tours>1?'s':''} de dé${j.zone==='large'?', parti au large':j.out?', naufragé':', resté dans le lagon'}</small></span><b>${eur(E.net(S,j))}</b></div>`).join('')+'<p class="petit" style="margin-top:8px">Montants : patrimoine en fin de partie.</p><div class="choix"><button id="rejouer" class="fort">Nouvelle partie</button><button id="ferme">Revoir la carte</button></div>')}
+
+/* ---------- déroulé ---------- */
+let bilanVu=null;
+async function deplacer(){const k=jeton,i=S.t,j=E.J(S),z=j.zone;occupe=true;
+ // Sauvegarde après calcul : recharger la page ne permet pas de relancer le dé.
+ const r=E.lancer(S);garder();const dit=S.dit;S.dit=`${j.nom} lance le dé…`;rendreDe();
+ for(let n=0;n<4;n++){face=1+Math.floor(Math.random()*6);rendreDe(true);bip(200+n*40,.05,'square');await dodo(calme?20:110);if(k!==jeton)return false}
+ face=r.de;rendreDe();for(const p of r.ch){placer(i,z,p);bip(420+p*9,.05);await dodo(230);if(k!==jeton)return false}
+ S.dit=dit;occupe=false;maj();return true}
+function rendreDe(t){$('dit').textContent=S.dit;$('actions').innerHTML=deSvg();if(t)$('de').classList.add('roule')}
+async function jouer(){if(occupe||S.phase!=='lancer')return;if(await deplacer())suite()}
+async function suite(){if(!S||occupe||pageRegles)return;const k=jeton;
+ if(S.fin){if(bilanVu!==S){bilanVu=S;garder();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>bip(f,.3),i*140));bilan()}return}
+ const j=E.J(S);if(zone!==j.zone){zone=j.zone;cadrer()}
+ if(!j.bot){if(vue!==S.t){vue=S.t;$('panneau').scrollTop=0}maj();if(S.dec)decision();else if(j.out){E.finTour(S);maj();suite()}return}
+ // Tour d'un bot
+ occupe=true;if(S.j.filter(x=>!x.bot).length!==1)vue=S.t;rendre();$('dit').textContent=S.dit;await dodo(800);if(k!==jeton)return;
+ if(S.phase==='lancer'){const av=j.zone;E.botAvant(S);if(av!==j.zone){zone=j.zone;cadrer();maj();await dodo(1400);if(k!==jeton)return}
+  if(!await deplacer())return;occupe=true;await dodo(700);if(k!==jeton)return}
+ if(S.dec){E.botChoix(S);maj();await dodo(1100);if(k!==jeton)return}
+ if(S.phase==='fin'||j.out)E.finTour(S);
+ occupe=false;maj();suite()}
+$('b-regles').onclick=regles;
+$('b-son').onclick=()=>{son=!son;garder();rendre();bip(600)};$('b-vite').onclick=()=>{vite=!vite;garder();if(!occupe)rendre();else $('b-vite').textContent=vite?'Rapide':'Normal'};
+$('b-menu').onclick=()=>{pageRegles=true;ouvrir('<h2 id="bt">Pause</h2><p style="margin-top:8px">La partie est sauvegardée sur cet appareil. Tu pourras la reprendre depuis l’accueil.</p><div class="choix"><button id="ferme" class="fort">Continuer à jouer</button><button id="quitter">Revenir à l’accueil</button></div>')};
+$('carte').addEventListener('click',e=>{const g=e.target.closest('.escale');if(!g||!S||occupe)return;const n=E.NOMS[g.dataset.c];$('dit').textContent=n[0]+'. '+n[1]});
+const ro=new ResizeObserver(cadrer);ro.observe($('mer'));
+const L0=lire();son=L0?.son??true;vite=L0?.vite??false;equipe=L0?.equipe||equipeDef();
+dessiner();accueil();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,equipe}));
+const boot=d=>{if(d?.equipe){equipe=d.equipe;places()}if(d?.S&&d.S.v===1){S=d.S;demarrer()}};hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
